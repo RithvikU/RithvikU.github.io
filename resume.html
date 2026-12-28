@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume — Rithvik Uppala</title>
+    <meta name="description" content="Resume of Rithvik Uppala — Computer Science, AI, software engineering, and data.">
+    <title>Resume | Rithvik Uppala</title>
     <link rel="stylesheet" href="project.css">
 </head>
 <body>
-
 <div id="wrapper">
-
     <header id="topbar">
         <h1><a href="index.html">Rithvik Uppala</a></h1>
-        <nav>
+        <nav aria-label="Primary navigation">
             <ul>
-                <li><a href="index.html">About</a></li>
+                <li><a href="index.html">Overview</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a class="active" href="resume.html">Resume</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -22,114 +21,122 @@
         </nav>
     </header>
 
-    <main class="resume-page">
-
-        <h2 class="fade-in">Resume</h2>
-
-        <div class="resume-download fade-in">
-            <a class="pdf-download" href="Resume - Rithvik Uppala.pdf" download aria-label="Download resume as PDF">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M8 11l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="3" y="17" width="18" height="4" rx="1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Download Resume (PDF)</span>
-            </a>
-        </div>
-
-        <section class="resume-box fade-in" id="experience">
-            <h3>Experience</h3>
-
-            <div class="experience-item">
-                <div class="job-main">
-                    <div class="job-title"><strong>AI Solutions Engineering Undergraduate Intern</strong></div>
-                    <div class="job-org">Intel Corporation</div>
-                    <ul>
-                        <li>Implementing an automated CI/CD workflow to keep repository files up to date, streamline change reviews, and securely manage application credentials.</li>
-                        <li>Developing an internal AI agent and web platform to streamline production pipeline troubleshooting, enabling operations engineers to diagnose issues independently and reducing reliance on development teams.</li>
-                        <li>Automated validation of production pipeline workflows using Python scripts and XML-based test scenarios, improving testing efficiency, coverage, and regression testing reliability.</li>
-                        <li>Integrated REST APIs with internal data sources to verify application behavior and validate responses across multiple automated testing scenarios.</li>
-                    </ul>
-                </div>
-                <div class="job-meta">
-                    <div class="job-dates">May 2026 - Present</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="resume-box fade-in">
-            <h3>Education</h3>
-            <div class="education-item">
+    <main class="page-shell">
+        <header class="resume-header">
+            <p class="eyebrow">Curriculum Vitae</p>
+            <div class="resume-toolbar">
                 <div>
-                    <div class="education-degree"><strong>Arizona State University — B.S. in Computer Science</strong></div>
-                    <p class="education-details">Specialization: Artificial Intelligence · Minor: Business · GPA: 3.71/4.0</p>
+                    <h2>Resume</h2>
+                    <p>Chandler, Arizona · rithvik.uppala@outlook.com · +1 (480) 506-8412</p>
                 </div>
-                <div class="education-meta">Graduating Dec. 2027</div>
+                <a class="pdf-download" href="Resume - Rithvik Uppala.pdf" download aria-label="Download resume PDF">
+                    Download PDF
+                </a>
             </div>
-            <p class="coursework"><strong>Coursework</strong> Distributed Software Development, Database Management Systems, Data Structures &amp; Algorithms, Object-Oriented Programming, Intro to Software Engineering, Operating Systems, Programming Languages</p>
-        </section>
+        </header>
 
-        <section class="resume-box fade-in" id="projects">
-            <h3>Projects</h3>
+        <div class="resume-layout">
+            <div class="resume-main">
+                <section class="resume-section" aria-labelledby="experience-heading">
+                    <h3 id="experience-heading">Experience</h3>
+                    <article class="resume-entry">
+                        <div>
+                            <h4>AI Solutions Engineering Undergraduate Intern</h4>
+                            <div class="organization">Intel Corporation</div>
+                            <ul>
+                                <li>Implementing an automated CI/CD workflow to keep repository files current, streamline change reviews, and securely manage application credentials.</li>
+                                <li>Developing an internal AI agent and web platform to simplify production pipeline troubleshooting and reduce reliance on development teams.</li>
+                                <li>Automating validation of production workflows using Python and XML-based test scenarios.</li>
+                                <li>Integrating REST APIs with internal data sources to verify application behavior across automated tests.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-date">May 2026 – Present</div>
+                    </article>
+                </section>
 
-            <div class="experience-item">
-                <div class="job-main">
-                    <div class="job-title"><strong>Language Learning System through a New Paradigm</strong></div>
-                    <div class="job-org">Arizona State University</div>
+                <section class="resume-section" aria-labelledby="projects-heading">
+                    <h3 id="projects-heading">Projects</h3>
+                    <article class="resume-entry">
+                        <div>
+                            <h4>Language Learning System through a New Paradigm</h4>
+                            <div class="organization">Arizona State University</div>
+                            <ul>
+                                <li>Creating an interactive language-learning platform with real-time conversations and collaborative practice.</li>
+                                <li>Combining peer-to-peer and client-server networking for live multilingual communication.</li>
+                                <li>Developing frontend interfaces and backend services for functionality and commercialization.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-date">Oct. 2026 – Present</div>
+                    </article>
+
+                    <article class="resume-entry">
+                        <div>
+                            <h4>U.S. Wind Energy Capacity Forecasting Model</h4>
+                            <div class="organization">Arizona State University</div>
+                            <ul>
+                                <li>Built an end-to-end Python pipeline to ingest, clean, and process turbine and capacity datasets.</li>
+                                <li>Implemented forecasting logic with Pandas and NumPy to project fleet additions and retirements.</li>
+                                <li>Used statistical analysis and Matplotlib to communicate technical trends to varied audiences.</li>
+                            </ul>
+                        </div>
+                        <div class="resume-date">Aug. 2025 – Dec. 2025</div>
+                    </article>
+                </section>
+
+                <section class="resume-section" aria-labelledby="education-heading">
+                    <h3 id="education-heading">Education</h3>
+                    <article class="resume-entry">
+                        <div>
+                            <h4>Arizona State University</h4>
+                            <div class="organization">B.S. in Computer Science</div>
+                            <p>Artificial Intelligence specialization · Business minor · GPA: 3.71 / 4.00</p>
+                            <p><strong>Coursework:</strong> Distributed Software Development, Database Management Systems, Data Structures &amp; Algorithms, Object-Oriented Programming, Intro to Software Engineering, Operating Systems, Programming Languages</p>
+                        </div>
+                        <div class="resume-date">Graduating Dec. 2027</div>
+                    </article>
+                </section>
+            </div>
+
+            <aside class="resume-side" aria-label="Skills and certifications">
+                <section class="resume-section">
+                    <h3>Technical Skills</h3>
+                    <p class="eyebrow">Languages</p>
+                    <div class="skill-list">
+                        <span>Python</span><span>Java</span><span>SQL</span><span>JavaScript</span><span>C++</span><span>C</span><span>C#</span><span>HTML</span><span>CSS</span><span>XML</span><span>R</span><span>MATLAB</span>
+                    </div>
+                    <p class="eyebrow" style="margin-top:18px;">Backend &amp; Data</p>
+                    <div class="skill-list">
+                        <span>REST APIs</span><span>PostgreSQL</span><span>SQL Querying</span><span>Data Pipelines</span><span>.NET</span>
+                    </div>
+                    <p class="eyebrow" style="margin-top:18px;">AI &amp; Computing</p>
+                    <div class="skill-list">
+                        <span>PyTorch</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Jupyter</span><span>Forecasting</span>
+                    </div>
+                    <p class="eyebrow" style="margin-top:18px;">Tools</p>
+                    <div class="skill-list">
+                        <span>Git/GitHub</span><span>Jira</span><span>VS Code</span><span>Eclipse</span><span>Excel</span>
+                    </div>
+                </section>
+
+                <section class="resume-section">
+                    <h3>Certifications</h3>
                     <ul>
-                        <li>Creating an interactive language-learning application that expands traditional educational platforms through real-time conversations and collaborative language practice.</li>
-                        <li>Combining peer-to-peer (P2P) and client-server networking to facilitate live communication between users speaking different languages.</li>
-                        <li>Developing frontend interfaces and backend services to support application functionality and potential commercialization through Arizona State University.</li>
+                        <li>
+                            <a href="IBM CAD101EN Certificate _ edX (1).pdf" target="_blank" rel="noopener noreferrer">Web Development with HTML5, CSS3, and JavaScript — IBM</a>
+                            <br><span class="resume-date">Dec. 2024</span>
+                        </li>
+                        <li>Coding With Data — Global Career Accelerator<br><span class="resume-date">May 2026</span></li>
                     </ul>
-                </div>
-                <div class="job-meta">
-                    <div class="job-dates">Oct. 2026 - Present</div>
-                </div>
-            </div>
-
-            <div class="experience-item project-item">
-                <div class="job-main">
-                    <div class="job-title"><strong>U.S. Wind Energy Capacity Forecasting Model</strong></div>
-                    <div class="job-org">Arizona State University</div>
-                    <ul>
-                        <li>Built an end-to-end Python data pipeline to ingest, clean, and process historical turbine and capacity datasets for predictive modeling.</li>
-                        <li>Implemented a predictive forecasting model in Python (Pandas, NumPy) that simulates fleet additions and retirements to project long-term U.S. wind energy capacity.</li>
-                        <li>Applied statistical analysis and Matplotlib visualizations to evaluate turbine performance trends and communicate results to technical and non-technical audiences.</li>
-                    </ul>
-                </div>
-                <div class="job-meta">
-                    <div class="job-dates">Aug. 2025 - Dec. 2025</div>
-                </div>
-            </div>
-        </section>
-
-        <div class="resume-row">
-            <section class="resume-box half fade-in">
-                <h3>Technical Skills</h3>
-                <p><strong>Languages:</strong> Python, Java, SQL, JavaScript, C++, C, C#, HTML, CSS, XML, R, MATLAB</p>
-                <p><strong>Backend &amp; Data:</strong> REST APIs, Relational Databases (PostgreSQL), SQL Querying, Data Pipelines, .NET</p>
-                <p><strong>AI &amp; Scientific Computing:</strong> PyTorch, NumPy, Pandas, Matplotlib, Jupyter, Statistical Analysis, Forecasting</p>
-                <p><strong>Tools:</strong> Git/GitHub (version control), Jira, VS Code, Eclipse, Microsoft Excel</p>
-            </section>
-
-            <section class="resume-box half fade-in certifications">
-                <h3>Certifications</h3>
-                <ul>
-                    <li><a href="IBM CAD101EN Certificate _ edX (1).pdf">Web Development with HTML5, CSS3, and JavaScript — IBM — Dec. 2024</a></li>
-                    <li>Coding With Data — Global Career Accelerator — May 2026</li>
-                </ul>
-            </section>
+                </section>
+            </aside>
         </div>
-
     </main>
 
     <footer>
-        Copyright &copy; 2025 Rithvik Uppala |
-        <a href="https://github.com/RithvikU" target="_blank">GitHub</a> |
-        <a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank">LinkedIn</a>
+        &copy; 2026 Rithvik Uppala
+        &nbsp;·&nbsp; <a href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a>
+        &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </footer>
-
 </div>
-
 </body>
 </html>
