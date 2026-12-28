@@ -12,7 +12,7 @@
     <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the number after ?v= whenever project.css changes, so browsers load the new copy -->
-    <link rel="stylesheet" href="project.css?v=2">
+    <link rel="stylesheet" href="project.css?v=3">
 </head>
 <body class="page-projects">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +22,7 @@
             <img src="images/profile.jpg" alt="Rithvik Uppala" width="200" height="200">
             <div>
                 <a class="name" href="index.html">Rithvik Uppala</a>
-                <p>Computer Science student at Arizona State University</p>
+                <p>Chandler, Arizona</p>
             </div>
         </div>
         <nav aria-label="Primary">
@@ -33,37 +33,31 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
-        <ul class="sidebar-links">
-            <li><a href="mailto:rithvik.uppala@outlook.com">Email</a></li>
-            <li><a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
     </header>
 
     <div class="content">
         <main id="main">
             <header class="page-head">
                 <h1>Projects</h1>
-                <p>Data forecasting and networked applications.</p>
+                <p>Data forecasting and networked applications, built at Arizona State University.</p>
             </header>
 
             <article class="project" id="wind">
                 <h2>U.S. Wind Energy Capacity Forecasting Model</h2>
-                <video class="figure" controls preload="none" poster="images/wind-forecast.png" width="1440" height="704" aria-label="Screen recording of the interactive wind turbine charts">
+                <video class="figure" controls preload="none" poster="images/wind-capacity-share.png" width="1440" height="704" aria-label="Screen recording of the interactive wind turbine charts">
                     <source src="images/wind-forecast-demo.mp4" type="video/mp4">
                 </video>
                 <div class="project-body">
                     <div>
                         <p class="lead">An end-to-end Python pipeline that ingests and cleans historical turbine and capacity data, applies forecasting logic, and presents long-term energy projections.</p>
                         <ul>
-                            <li>Simulates fleet additions and retirements to project long-term U.S. wind capacity.</li>
+                            <li>Simulates fleet additions and retirements to build the forecast.</li>
                             <li>Breaks the U.S. fleet down by turbine capacity, generator type, state, and onshore or offshore site.</li>
                             <li>Presents the results as interactive charts for technical and non-technical audiences.</li>
                         </ul>
                     </div>
                     <dl>
                         <div><dt>Dates</dt><dd>Aug. 2025 – Dec. 2025</dd></div>
-                        <div><dt>Where</dt><dd>Arizona State University</dd></div>
                         <div><dt>Built with</dt><dd>Python, Pandas, NumPy, Matplotlib, Plotly</dd></div>
                         <div><dt>Code</dt><dd><a href="https://github.com/RithvikU/Wind-Turbine-Forecasting-Model" target="_blank" rel="noopener noreferrer">View on GitHub</a></dd></div>
                     </dl>
@@ -96,12 +90,14 @@
                 <div class="project-body">
                     <div>
                         <p class="lead">An interactive platform that combines real-time conversation, peer-to-peer communication, and client-server services for collaborative language practice.</p>
-
+                        <ul>
+                            <li>Includes both the frontend interfaces and the backend services behind them.</li>
+                            <li>Aims for potential commercialization through the university.</li>
+                        </ul>
                     </div>
                     <dl>
                         <div><dt>Dates</dt><dd>Oct. 2026 – Present</dd></div>
-                        <div><dt>Where</dt><dd>Arizona State University</dd></div>
-                        <div><dt>Built with</dt><dd>P2P networking, client-server architecture, frontend, backend</dd></div>
+                        <div><dt>Built with</dt><dd>P2P networking, client-server architecture</dd></div>
                     </dl>
                 </div>
             </article>

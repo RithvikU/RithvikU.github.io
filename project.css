@@ -85,6 +85,7 @@ footer { margin-top: 80px; color: var(--muted); font-size: 1rem; }
 .intro p { max-width: 38em; margin-top: 20px; font-size: 1.25rem; }
 .intro .actions { margin-top: 28px; font-size: 1.125rem; }
 .intro + section { margin-top: 72px; }
+.intro + section > h2 { margin-bottom: 20px; }
 
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
 
@@ -125,6 +126,7 @@ dt { color: var(--muted); font-size: 1rem; }
 .resume section + section { margin-top: 48px; }
 .resume article + article { margin-top: 32px; }
 .resume .meta { margin-top: 4px; }
+.resume-main article > p:not(.meta) { margin-top: 10px; }
 .resume-side { align-self: start; padding: 32px 28px; border-radius: 10px; background: var(--sage); font-size: 1.0625rem; }
 .resume-side h2 { margin-bottom: 14px; font-size: 1.5rem; }
 .resume-side h3 { margin-top: 18px; font: 600 1.0625rem/1.35 var(--sans); }
@@ -133,7 +135,7 @@ dt { color: var(--muted); font-size: 1rem; }
 /* ---------- Contact ---------- */
 .contact { padding: 48px; border-radius: 10px; background: var(--sage); }
 .contact-email { font: 600 clamp(1.25rem, 3.4vw, 2.25rem)/1.2 var(--serif); overflow-wrap: anywhere; }
-.contact dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; margin-top: 40px; }
+.contact dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; margin-top: 40px; }
 .contact dd { font-size: 1.25rem; }
 
 /* ---------- Medium screens ---------- */
