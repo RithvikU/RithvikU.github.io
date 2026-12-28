@@ -3,156 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Rithvik Uppala, Computer Science student and AI solutions engineering intern.">
     <title>Rithvik Uppala | Computer Science Portfolio</title>
+    <meta name="description" content="Portfolio of Rithvik Uppala, Computer Science student at Arizona State University and AI Solutions Engineering intern at Intel.">
+    <meta property="og:title" content="Rithvik Uppala | Computer Science Portfolio">
+    <meta property="og:description" content="Portfolio of Rithvik Uppala, Computer Science student at Arizona State University and AI Solutions Engineering intern at Intel.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<div id="wrapper">
-    <header id="topbar">
-        <h1><a href="index.html">Rithvik Uppala</a></h1>
-        <nav aria-label="Primary navigation">
+<body class="page-index">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="sidebar">
+        <div class="identity">
+            <img src="images/profile.jpg" alt="Rithvik Uppala" width="200" height="200">
+            <div>
+                <a class="name" href="index.html">Rithvik Uppala</a>
+                <p>Computer Science student at Arizona State University</p>
+            </div>
+        </div>
+        <nav aria-label="Primary">
             <ul>
-                <li><a class="active" href="index.html">Overview</a></li>
+                <li><a aria-current="page" href="index.html">Home</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="resume.html">Resume</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
+        <ul class="sidebar-links">
+            <li><a href="mailto:rithvik.uppala@outlook.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
     </header>
 
-    <main>
-        <section class="hero" aria-labelledby="hero-title">
-            <div>
-                <p class="eyebrow">Computer Science · AI · Software Engineering</p>
-                <h2 id="hero-title">Building practical <span>technology.</span></h2>
-                <p class="hero-copy">I'm Rithvik, a Computer Science student at Arizona State University specializing in Artificial Intelligence and minoring in Business. I work across AI platforms, data pipelines, backend systems, and user-focused applications.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="projects.html">Explore my work</a>
+    <div class="content">
+        <main id="main">
+            <section class="intro">
+                <h1>I build AI tools, data pipelines, and the backend systems behind them.</h1>
+                <p>I'm an AI Solutions Engineering intern at Intel and a Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business.</p>
+                <p class="actions">
                     <a class="button" href="Resume - Rithvik Uppala.pdf" download>Download resume</a>
+                    <a href="contact.html">Get in touch</a>
+                </p>
+            </section>
+
+            <section aria-labelledby="work">
+                <div class="section-head">
+                    <h2 id="work">Projects</h2>
+                    <a href="projects.html">All projects</a>
                 </div>
-            </div>
-
-            <div class="profile-visual" aria-label="Profile of Rithvik Uppala">
-                <div class="profile-ring"></div>
-                <img src="Profile Picture.jpg" alt="Rithvik Uppala" id="profile-pic">
-                <div class="orbit-label top">AI &amp; Data</div>
-                <div class="orbit-label bottom">Software Engineering</div>
-            </div>
-        </section>
-
-        <section aria-label="Profile summary">
-            <div class="stats">
-                <div class="stat"><strong>3.71</strong><span>Current GPA</span></div>
-                <div class="stat"><strong>Intel</strong><span>AI Solutions Engineering</span></div>
-                <div class="stat"><strong>Dec. 2027</strong><span>Expected graduation</span></div>
-            </div>
-        </section>
-
-        <section aria-labelledby="about-heading">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Profile</p>
-                    <h2 id="about-heading">What I bring</h2>
-                </div>
-                <p>Combining technical depth with business context to create reliable, useful software.</p>
-            </div>
-
-            <div class="card-grid">
-                <article class="info-card">
-                    <h3>Education</h3>
-                    <ul>
-                        <li>Arizona State University — B.S. Computer Science</li>
-                        <li>Artificial Intelligence specialization</li>
-                        <li>Business minor</li>
-                        <li>GPA: 3.71 / 4.00</li>
-                    </ul>
-                </article>
-                <article class="info-card">
-                    <h3>Areas of focus</h3>
-                    <ul>
-                        <li>AI and predictive modeling</li>
-                        <li>Python, REST APIs, and SQL</li>
-                        <li>CI/CD and workflow automation</li>
-                        <li>Data pipelines and visualization</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <section class="featured-projects" aria-labelledby="featured-heading">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Selected work</p>
-                    <h2 id="featured-heading">Featured projects</h2>
-                </div>
-                <a class="button" href="projects.html">View all projects</a>
-            </div>
-
-            <div class="card-grid">
-                <article class="project-card">
-                    <div class="project-card-image">
-                        <img src="Wind Turbines.jpg" alt="Wind turbines for the U.S. wind capacity forecasting model">
-                    </div>
-                    <div class="project-card-body">
-                        <p class="eyebrow">Data Science</p>
-                        <h3>U.S. Wind Capacity Forecasting</h3>
+                <article class="feature">
+                    <a class="feature-image" href="projects.html#wind"><img src="images/wind-forecast.png" alt="Stacked area chart of active U.S. wind turbines by capacity group, rising to about 75,000 by 2025" width="1440" height="704"></a>
+                    <div>
+                        <h3><a href="projects.html#wind">U.S. Wind Energy Capacity Forecasting Model</a></h3>
                         <p>End-to-end data pipeline and predictive model projecting long-term wind energy capacity.</p>
-                        <div class="tag-row">
-                            <span class="tag">Python</span>
-                            <span class="tag">Pandas</span>
-                            <span class="tag">NumPy</span>
-                        </div>
                     </div>
+                    <p class="tools">Python, Pandas, NumPy</p>
                 </article>
-
-                <article class="project-card">
-                    <div class="project-card-image">
-                        <img src="EPICS.jpg" alt="Team project for a real-time shelter resource monitor">
+                <article class="feature feature-plain">
+                    <div>
+                        <h3><a href="projects.html#language">Language Learning System through a New Paradigm</a></h3>
+                        <p>An interactive application, now in development, for real-time conversation and collaborative language practice.</p>
                     </div>
-                    <div class="project-card-body">
-                        <p class="eyebrow">Systems</p>
-                        <h3>Real-Time Shelter Resource Monitor</h3>
-                        <p>A Python and PostgreSQL system designed to improve operational visibility for emergency resources.</p>
-                        <div class="tag-row">
-                            <span class="tag">Python</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">UI/UX</span>
-                        </div>
-                    </div>
+                    <p class="tools">P2P and client-server networking</p>
                 </article>
-            </div>
-        </section>
+            </section>
 
-        <section aria-labelledby="journey-heading">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Experience</p>
-                    <h2 id="journey-heading">Recent journey</h2>
-                </div>
-            </div>
-            <div class="timeline">
-                <div class="timeline-node">INTEL</div>
-                <article class="timeline-entry">
-                    <div class="meta">May 2026 – Present</div>
+            <div class="pair pair-sections">
+                <section aria-labelledby="experience">
+                    <h2 id="experience">Experience</h2>
                     <h3>AI Solutions Engineering Undergraduate Intern</h3>
+                    <p class="meta">Intel Corporation, May 2026 – Present</p>
                     <p>Building CI/CD automation, internal AI tools, and automated testing workflows for production engineering teams.</p>
-                </article>
-                <div class="timeline-node">ASU</div>
-                <article class="timeline-entry">
-                    <div class="meta">Aug. 2025 – Dec. 2025</div>
-                    <h3>U.S. Wind Energy Capacity Forecasting Model</h3>
-                    <p>Developed an end-to-end Python forecasting pipeline using historical turbine and capacity data.</p>
-                </article>
+                    <p><a href="resume.html">Read the full resume</a></p>
+                </section>
+                <section aria-labelledby="education">
+                    <h2 id="education">Education</h2>
+                    <h3>B.S. in Computer Science</h3>
+                    <p class="meta">Arizona State University, graduating Dec. 2027</p>
+                    <p>Artificial Intelligence specialization and Business minor. GPA 3.71 / 4.00.</p>
+                </section>
             </div>
-        </section>
-    </main>
-
-    <footer>
-        &copy; 2026 Rithvik Uppala
-        &nbsp;·&nbsp; <a href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a>
-        &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </footer>
-</div>
+        </main>
+        <footer>&copy; 2026 Rithvik Uppala</footer>
+    </div>
 </body>
 </html>
