@@ -84,8 +84,12 @@ footer { margin-top: 80px; color: var(--muted); font-size: 1rem; }
 /* ---------- Home ---------- */
 .intro p { max-width: 38em; margin-top: 20px; font-size: 1.25rem; }
 .intro .actions { margin-top: 28px; font-size: 1.125rem; }
-.intro + section { margin-top: 72px; }
-.intro + section > h2 { margin-bottom: 20px; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 32px 56px; margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.about p { margin-top: 14px; }
+.looking { align-self: start; padding: 24px 28px; border-radius: 10px; background: var(--sage); }
+.looking p { margin-top: 8px; }
+.work { margin-top: 64px; }
+.work > h2 { margin-bottom: 20px; }
 
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
 
@@ -140,7 +144,7 @@ dt { color: var(--muted); font-size: 1rem; }
 
 /* ---------- Medium screens ---------- */
 @media (max-width: 1100px) {
-    .resume, .project-body { grid-template-columns: minmax(0, 1fr); }
+    .resume, .project-body, .about { grid-template-columns: minmax(0, 1fr); }
     .content { padding-inline: 40px; }
 }
 
@@ -156,7 +160,8 @@ dt { color: var(--muted); font-size: 1rem; }
     .sidebar nav a { margin: 0; padding: 7px 12px; }
     .sidebar-links { display: none; }
     .content { padding: 40px 20px 32px; }
-    .intro + section, .pair-sections { margin-top: 56px; }
+    .about { margin-top: 40px; padding-top: 40px; }
+    .work { margin-top: 48px; }
 }
 
 @media (max-width: 600px) {
