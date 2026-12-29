@@ -279,7 +279,6 @@ $$('[data-map]').forEach(map => {
         const left = (w - 975 * scale) / 2;
         const top = (h - 610 * scale) / 2;
         shown = Math.min(1, shown + (paused ? 1 : real * 0.55));
-        const dark = !root.classList.contains('light') || map.closest('.shots');
         const near = (x, y) => (mouse ? Math.exp(-((x - mouse[0]) ** 2 + (y - mouse[1]) ** 2) / 5200) : 0);
         for (let row = 0; row < 81; row++) {
             for (let column = 0; column < 130; column++) {
@@ -288,14 +287,14 @@ $$('[data-map]').forEach(map => {
                 const x = left + (column + 0.5 + (row % 2) / 2) * 7.5 * scale;
                 const y = top + (row + 0.5) * 7.5 * scale;
                 const lit = near(x, y);
-                ctx.fillStyle = dark ? `rgb(176 200 240 / ${0.2 + lit * 0.6})` : `rgb(40 60 100 / ${0.2 + lit * 0.5})`;
+                ctx.fillStyle = `rgb(176 200 240 / ${0.2 + lit * 0.6})`;
                 const size = scale * (1.35 + lit * 1.5);
                 ctx.fillRect(x - size, y - size, size * 2, size * 2);
             }
         }
         let best = null;
         let bestGap = 20;
-        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        ctx.globalCompositeOperation = 'lighter';
         counties.forEach(([cx, cy, count, name], i) => {
             const grow = smooth(clamp(shown * 2.2 - (cx / 975) * 1.2, 0, 1));
             if (!grow) return;
@@ -780,7 +779,7 @@ $$('.shots').forEach(box => {
     }));
 });
 
-/* ---------- Scrolling: sideways projects, light mode, growing scene, word band ---------- */
+/* ---------- Scrolling: sideways projects, growing scene, word band ---------- */
 const projects = $('.projects');
 const pin = $('.pin');
 const track = $('.track');
@@ -804,13 +803,7 @@ const layout = () => {
 };
 const navTargets = $$('a[href^="#"]', menu).filter(link => $(link.getAttribute('href'))).map(link => ({ link, el: $(link.getAttribute('href')) }));
 const update = () => {
-    const bright = projects || $('[data-light]');
-    if (bright) {
-        const box = bright.getBoundingClientRect();
-        if (sideways()) track.style.transform = `translateX(${-clamp(-box.top, 0, travel)}px)`;
-        const startLight = sideways() ? box.top + Math.min(travel * 0.16, 240) : box.top;
-        root.classList.toggle('light', startLight < innerHeight * 0.35 && box.bottom > innerHeight * 0.55);
-    }
+    if (sideways()) track.style.transform = `translateX(${-clamp(-projects.getBoundingClientRect().top, 0, travel)}px)`;
     if (statement) {
         const text = statement.getBoundingClientRect();
         const read = (innerHeight * 0.82 - text.top) / (text.height + innerHeight * 0.22);

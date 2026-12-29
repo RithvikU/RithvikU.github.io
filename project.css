@@ -1,12 +1,6 @@
 /* ---------- Font and design tokens ---------- */
 @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
-@property --bg { syntax: "<color>"; inherits: true; initial-value: #0a0c11; }
-@property --text { syntax: "<color>"; inherits: true; initial-value: #f2f4f7; }
-@property --muted { syntax: "<color>"; inherits: true; initial-value: #98a2b3; }
-@property --line { syntax: "<color>"; inherits: true; initial-value: #1e232d; }
-@property --chip { syntax: "<color>"; inherits: true; initial-value: #1a1f29; }
-
 :root {
     --bg: #0a0c11;
     --text: #f2f4f7;
@@ -15,11 +9,7 @@
     --chip: #1a1f29;
     --amber: #ffb566;
     --edge: clamp(20px, 4.1vw, 56px);
-    transition: --bg 0.7s, --text 0.7s, --muted 0.7s, --line 0.7s, --chip 0.7s;
 }
-/* site.js adds this while the projects slide past */
-:root.light { --bg: #e9edf5; --text: #11151d; --muted: #586274; --line: #cfd7e4; --chip: #d5dce8; }
-
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--bg); }
@@ -32,7 +22,6 @@ img, canvas, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-.light :focus-visible { outline-color: #11151d; }
 .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--edge); }
 .muted { color: var(--muted); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -118,12 +107,12 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .head p { max-width: 21em; color: var(--muted); }
 .panels { border-block: 1px solid var(--line); }
 .panels .wrap { display: flex; }
-.panel { position: relative; flex: 1 1 0; min-width: 0; height: 520px; overflow: hidden; border-right: 1px solid var(--line); outline-offset: -4px; transition: flex-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.panel { position: relative; flex: 1 1 0; min-width: 0; height: 570px; overflow: hidden; border-right: 1px solid var(--line); outline-offset: -4px; transition: flex-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .panel:first-child { border-left: 1px solid var(--line); }
 .panel.open { flex-grow: 2.1; }
 .panel canvas { position: absolute; left: 50%; top: 0; width: 560px; max-width: none; height: 400px; opacity: 0; transform: translateX(-50%) scale(0.86); transition: opacity 0.6s, transform 0.8s; }
 .panel.open canvas { opacity: 1; transform: translateX(-50%); }
-.panel h3 { position: absolute; left: 32px; bottom: 116px; font-size: clamp(1.75rem, 3.4vw, 2.875rem); transition: color 0.3s; }
+.panel h3 { position: absolute; left: 32px; bottom: 166px; font-size: clamp(1.5rem, 2.7vw, 2.75rem); transition: color 0.3s; }
 .panel p { position: absolute; left: 34px; top: 416px; width: calc(100% - 56px); max-width: 27em; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .panel:not(.open) p { opacity: 0.75; }
 
@@ -259,7 +248,7 @@ footer p { color: var(--muted); font-size: 0.9375rem; }
 .stages button:hover, .stages [aria-expanded="true"] { color: var(--text); }
 .stages li p { display: none; margin: -4px 0 18px; color: var(--muted); }
 .stages li:has([aria-expanded="true"]) p { display: block; animation: open 0.35s both; }
-.screens { position: relative; aspect-ratio: 1500 / 1008; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 30px 70px -30px rgb(20 35 70 / 0.45); }
+.screens { position: relative; aspect-ratio: 1500 / 1008; overflow: hidden; border-radius: 10px; background: #101a30; }
 .screens img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
 .screens img.on { opacity: 1; }
 .demo { display: block; width: 100%; height: auto; border: 1px solid #343b48; border-radius: 8px; }
@@ -269,7 +258,7 @@ footer p { color: var(--muted); font-size: 0.9375rem; }
 .next a:hover { color: var(--amber); }
 
 /* ---------- Ask bar ---------- */
-.ask { position: fixed; left: 50%; bottom: 22px; z-index: 40; width: min(440px, calc(100vw - 32px)); padding: 14px 24px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 99px; color: var(--muted); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(16px); font: 400 1rem/1.4 "Figtree", "Segoe UI", Arial, sans-serif; text-align: left; transform: translateX(-50%); transition: transform 0.4s, opacity 0.3s; cursor: pointer; }
+.ask { position: fixed; left: 50%; bottom: 22px; z-index: 40; width: min(440px, calc(100vw - 32px)); padding: 14px 24px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 99px; color: var(--muted); background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(16px); font: 400 1rem/1.4 "Figtree", "Segoe UI", Arial, sans-serif; text-align: left; transform: translateX(-50%); transition: transform 0.4s, opacity 0.3s; cursor: pointer; }
 .ask::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 12px; border-radius: 50%; background: var(--amber); }
 .ask::after { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 1px; background: linear-gradient(90deg, transparent, var(--text), transparent); animation: glint 5s linear infinite; }
 @keyframes glint { from { transform: translateX(-110%); } to { transform: translateX(330%); } }
