@@ -80,7 +80,7 @@ h1 { max-width: 12.5em; margin-bottom: 36px; font-size: clamp(2.5rem, 5.1vw, 4.7
 .about { display: grid; align-items: center; min-height: 92vh; padding: 100px 0; }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px 48px; }
 .about h2 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); }
-.about .statement { max-width: none; text-align: left; font-weight: 300; letter-spacing: -0.025em; }
+.about .statement { max-width: none; font-size: clamp(1.625rem, 3.1vw, 2.875rem); line-height: 1.2; text-align: left; font-weight: 300; letter-spacing: -0.025em; }
 .about-more { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: clamp(36px, 5vw, 64px); color: #aab3c2; font-size: 1.125rem; line-height: 1.55; }
 .statement { max-width: 17.5em; font-size: clamp(1.875rem, 4.1vw, 3.75rem); line-height: 1.13; text-align: center; }
 .statement span { transition: color 0.35s; }
