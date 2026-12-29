@@ -6,7 +6,7 @@ My personal website, covering my projects, experience, skills, and education.
 
 ## About me
 
-I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business, and an AI Research Engineering Intern at Intel. I'm interested in software engineering, data analytics, and AI.
+I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business, and an AI Research Engineering Intern at Intel. I like work where the hard part disappears for the person using it.
 
 ## Featured projects
 

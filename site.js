@@ -376,8 +376,7 @@ for (let row = 0; row < 90; row++) {
     });
     ['pointerup', 'pointercancel'].forEach(name => globe.addEventListener(name, () => { held = false; since = 0; }));
     animate(globe, (step, real) => {
-        if (globe.parentElement.matches('.shot:not(.on)')) return;
-        since += held ? 0 : step;
+            since += held ? 0 : step;
         if (since > 4.2) choose((chosen + 1) % places.length);
         if (target) {
             const gap = ((((-target.lon - spin) % 360) + 540) % 360) - 180;
@@ -767,16 +766,6 @@ $$('.stages').forEach(viewer => {
         pictures.forEach((picture, i) => picture.classList.toggle('on', i === index));
     };
     tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
-});
-
-/* ---------- Project pictures ---------- */
-$$('.shots').forEach(box => {
-    const shots = $$('.shot', box);
-    const buttons = $$('.thumbs button', box);
-    buttons.forEach((button, i) => button.addEventListener('click', () => {
-        shots.forEach((shot, k) => shot.classList.toggle('on', k === i));
-        buttons.forEach((other, k) => other.setAttribute('aria-pressed', k === i));
-    }));
 });
 
 /* ---------- Scrolling: sideways projects, growing scene, word band ---------- */
