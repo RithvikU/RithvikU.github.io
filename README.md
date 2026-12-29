@@ -6,7 +6,7 @@ My personal website, covering my projects, experience, skills, and education.
 
 ## About me
 
-I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business, and an AI engineering intern at Intel. I'm interested in software engineering, data analytics, and AI.
+I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business, and an AI Research Engineering Intern at Intel. I'm interested in software engineering, data analytics, and AI.
 
 ## Featured projects
 
@@ -15,7 +15,7 @@ I'm an honors Computer Science student at Arizona State University, specializing
 
 ## Built with
 
-Plain HTML, CSS, and JavaScript, with no frameworks or build step. Hosted on GitHub Pages.
+Plain HTML, CSS, and JavaScript, with [three.js](https://threejs.org) for the 3D objects. There is no build step. Hosted on GitHub Pages.
 
 ## Files
 
@@ -23,21 +23,24 @@ Plain HTML, CSS, and JavaScript, with no frameworks or build step. Hosted on Git
 | --- | --- |
 | `index.html` | The whole site, on one page |
 | `project.css` | Styles |
-| `site.js` | Mobile menu, section highlighting, and scroll text effect |
+| `site.js` | Everything interactive: 3D objects, wind scene, globe, sideways projects, and ask bar |
+| `vendor/` | A trimmed copy of three.js and its license |
 | `images/`, `fonts/` | Profile photo, tab icon, demo video, and typeface |
 | `projects.html`, `resume.html`, `contact.html` | Forward old links to the right section |
 
 ## Run it locally
 
-Download or clone the repo and open `index.html` in a browser. An internet connection is needed for the logos and some photos.
+Download or clone the repo and open `index.html` in a browser. An internet connection is needed for the logos.
 
 After changing `project.css` or `site.js`, raise the `?v=` number on its link in `index.html` so visitors get the new version.
 
 ## Credits
 
-- Photos are from Wikimedia Commons. Photographers and licenses are listed at the bottom of the site.
+- The wind scene uses turbine counts from my forecasting project.
+- The globe uses land shapes from Natural Earth.
+- three.js is used under the MIT license in `vendor/three-LICENSE.txt`.
 - The typeface is [Figtree](https://github.com/erikdkennedy/figtree). Its license is in `fonts/LICENSE.txt`.
-- Company and university logos are trademarks of their owners.
+- Company and university logos load from Wikimedia Commons and are trademarks of their owners.
 
 ## Contact
 
