@@ -349,7 +349,10 @@ for (let row = 0; row < 90; row++) {
 }
 
     const places = [
-        ['Hello!', 'en', 33.4, -112], ['你好！', 'zh', 31.2, 121.5],
+        ['Hello!', 'en', 33.4, -112], ['¡Hola!', 'es', 19.4, -99.1], ['Olá!', 'pt', -23.5, -46.6],
+        ['Bonjour !', 'fr', 48.9, 2.4], ['مرحبا', 'ar', 30, 31.2], ['Habari!', 'sw', -1.3, 36.8],
+        ['नमस्ते!', 'hi', 28.6, 77.2], ['Halo!', 'id', -6.2, 106.8], ['你好！', 'zh', 31.2, 121.5],
+        ['こんにちは！', 'ja', 35.7, 139.7],
     ].map(([word, lang, lat, lon]) => ({ word, lang, lat, lon, at: point(lat, lon) }));
     let spin = 0;                                   // longitude and latitude facing the viewer
     let lean = 18;
@@ -361,7 +364,7 @@ for (let row = 0; row < 90; row++) {
     const choose = index => {
         chosen = index;
         since = 0;
-        target = { lon: places[index].lon + (index ? 30 : -30), lat: 34 };
+        target = { lon: places[index].lon + (places[index].lon < 0 ? 18 : -18), lat: 14 + places[index].lat * 0.4 };
         hello.textContent = places[index].word;
         hello.lang = places[index].lang;
     };
@@ -377,7 +380,7 @@ for (let row = 0; row < 90; row++) {
     ['pointerup', 'pointercancel'].forEach(name => globe.addEventListener(name, () => { held = false; since = 0; }));
     animate(globe, (step, real) => {
             since += held ? 0 : step;
-        if (since > 4.2) choose((chosen + 1) % places.length);
+        if (since > 3.6) choose((chosen + 1) % places.length);
         if (target) {
             const gap = ((((-target.lon - spin) % 360) + 540) % 360) - 180;
             spin += gap * Math.min(1, step * 2.6);
@@ -436,10 +439,10 @@ for (let row = 0; row < 90; row++) {
                 const t = i / 40;
                 const a = Math.sin((1 - t) * angle) / Math.sin(angle);
                 const b = Math.sin(t * angle) / Math.sin(angle);
-                const spot = see(from.map((value, k) => value * a + place.at[k] * b), 1 + Math.sin(t * Math.PI) * angle * 0.16);
+                const spot = see(from.map((value, k) => value * a + place.at[k] * b), 1 + Math.sin(t * Math.PI) * Math.min(angle * 0.16, 0.15));
                 if (before && (spot[2] > 0 || Math.hypot(spot[0] - cx, spot[1] - cy) > R)) {
                     const close = Math.max(0, 1 - Math.abs(t - pulse) * 7);
-                    ctx.strokeStyle = `rgb(255 181 102 / ${(0.22 + close * 0.78).toFixed(2)})`;
+                    ctx.strokeStyle = `rgb(255 181 102 / ${(0.3 + close * 0.7).toFixed(2)})`;
                     ctx.lineWidth = 1 + close * 1.8;
                     ctx.beginPath();
                     ctx.moveTo(before[0], before[1]);
@@ -457,6 +460,20 @@ for (let row = 0; row < 90; row++) {
             ctx.fill();
         }
     });
+    ctx.font = `500 ${clamp(R / 11, 13, 20)}px Figtree, system-ui, sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#141f3d';
+    ctx.fillStyle = '#fff';
+    places.forEach((place, index) => {
+        const [x, y, z] = see(place.at);
+        if (index === chosen || z < 0.25) return;
+        ctx.globalAlpha = clamp((z - 0.25) * 2.4, 0, 1);
+        ctx.strokeText(place.word, x + 10, y);
+        ctx.fillText(place.word, x + 10, y);
+    });
+    ctx.globalAlpha = 1;
     const [x, y, z] = see(from);
     hello.style.opacity = z > 0.12 ? 1 : 0;
     hello.style.transform = `translate(${clamp(x + 6, 0, Math.max(0, w - hello.offsetWidth - 20)).toFixed(1)}px, ${clamp(y - hello.offsetHeight - 10, 0, h).toFixed(1)}px)`;
