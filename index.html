@@ -4,170 +4,183 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rithvik Uppala | Computer Science Portfolio</title>
-    <meta name="description" content="Portfolio of Rithvik Uppala, honors Computer Science student at Arizona State University and AI engineering intern at Intel.">
+    <meta name="description" content="Portfolio of Rithvik Uppala. Honors Computer Science student at Arizona State University and AI engineering intern at Intel.">
+    <meta name="theme-color" content="#0b0d12">
     <meta property="og:title" content="Rithvik Uppala | Computer Science Portfolio">
     <meta property="og:description" content="Honors Computer Science student at Arizona State University and AI engineering intern at Intel.">
     <meta property="og:type" content="website">
-    <link rel="icon" href="images/favicon.svg?v=5" type="image/svg+xml">
-    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="images/favicon.svg?v=8" type="image/svg+xml">
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the number after ?v= whenever project.css or site.js changes, so browsers load the new copy -->
-    <link rel="stylesheet" href="project.css?v=5">
-    <script src="site.js?v=5" defer></script>
+    <link rel="stylesheet" href="project.css?v=10">
+    <script src="site.js?v=8" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <div class="progress" aria-hidden="true"></div>
-        <a class="logo" href="#home" aria-label="Rithvik Uppala, back to top">RU<b></b></a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <a class="logo" href="#home">Rithvik <span>Uppala</span></a>
         <nav id="menu" aria-label="Primary">
             <ul>
                 <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <a class="button button-dark" href="Resume - Rithvik Uppala.pdf" download>Download resume</a>
+        <a class="button" href="Resume - Rithvik Uppala.pdf" download>Download resume</a>
+        <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </header>
 
     <main id="main">
         <!-- Home -->
         <section class="hero" id="home">
-            <div class="hero-text">
-                <h1><span class="serif">Hi, I'm</span> Rithvik <span class="indent">Uppala<b>.</b></span></h1>
-                <p class="intro">I build AI tools, data pipelines, and the backend systems behind them. I'm an honors Computer Science student at Arizona State University and an AI engineering intern at Intel.</p>
+            <svg class="rotor" viewBox="-1000 -1000 2000 2000" aria-hidden="true">
+                <defs>
+                    <linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0d1118"/><stop offset=".45" stop-color="#3a4453"/><stop offset=".8" stop-color="#5d697b"/><stop offset="1" stop-color="#222a36"/></linearGradient>
+                    <linearGradient id="rim" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe6f5"/><stop offset="1" stop-color="#5d697b" stop-opacity="0"/></linearGradient>
+                    <radialGradient id="hub" cx=".35" cy=".3"><stop offset="0" stop-color="#8b98ab"/><stop offset="1" stop-color="#1a212c"/></radialGradient>
+                </defs>
+                <g class="turn"><g transform="rotate(20)"><path d="M-16 -40C-70 -190 -92 -420 -26 -900C-14 -960 10 -960 14 -900C40 -560 44 -220 20 -40Z" fill="url(#steel)"/><path d="M14 -900C40 -560 44 -220 20 -40L8 -40C26 -240 24 -560 14 -900Z" fill="url(#rim)"/></g><g transform="rotate(140)"><path d="M-16 -40C-70 -190 -92 -420 -26 -900C-14 -960 10 -960 14 -900C40 -560 44 -220 20 -40Z" fill="url(#steel)"/><path d="M14 -900C40 -560 44 -220 20 -40L8 -40C26 -240 24 -560 14 -900Z" fill="url(#rim)"/></g><g transform="rotate(260)"><path d="M-16 -40C-70 -190 -92 -420 -26 -900C-14 -960 10 -960 14 -900C40 -560 44 -220 20 -40Z" fill="url(#steel)"/><path d="M14 -900C40 -560 44 -220 20 -40L8 -40C26 -240 24 -560 14 -900Z" fill="url(#rim)"/></g><circle r="104" fill="url(#hub)"/></g>
+            </svg>
+            <div class="hero-main">
+                <h1>Rithvik Uppala</h1>
+                <p class="role">I build AI tools, data pipelines, and the backend systems behind them.</p>
                 <p class="actions">
-                    <a class="button button-dark" href="#projects">View projects</a>
+                    <a class="button button-light" href="#projects">View projects</a>
                     <a class="button" href="#contact">Get in touch</a>
                 </p>
             </div>
-            <div class="hero-art">
-                <svg class="turbine" viewBox="-320 -320 640 900" aria-hidden="true">
-                    <path d="M-7 0L-13 580H13L7 0Z"/>
-                    <g class="rotor"><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(120)"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(240)"/><circle r="19"/></g>
-                </svg>
-                <img src="images/portrait.jpg" alt="Black-and-white portrait of Rithvik Uppala" width="1000" height="1000">
+            <div class="hero-side">
+                <img src="images/profile.jpg" alt="Rithvik Uppala" width="200" height="200">
+                <p>Honors Computer Science student at Arizona State University and AI engineering intern at Intel.</p>
             </div>
-            <dl class="facts">
-                <div><dt>GPA out of 4.00</dt><dd>3.71</dd></div>
-                <div><dt>Graduating</dt><dd>Dec. 2027</dd></div>
-                <div><dt>Based in</dt><dd>Chandler, Arizona</dd></div>
-            </dl>
         </section>
 
-        <div class="strip"><div class="strip-track"><p><span>Software engineering</span><i aria-hidden="true"></i><span class="serif">Data analytics</span><i aria-hidden="true"></i><span>Artificial intelligence</span><i aria-hidden="true"></i> <span>Software engineering</span><i aria-hidden="true"></i><span class="serif">Data analytics</span><i aria-hidden="true"></i><span>Artificial intelligence</span><i aria-hidden="true"></i></p><p aria-hidden="true"><span>Software engineering</span><i aria-hidden="true"></i><span class="serif">Data analytics</span><i aria-hidden="true"></i><span>Artificial intelligence</span><i aria-hidden="true"></i> <span>Software engineering</span><i aria-hidden="true"></i><span class="serif">Data analytics</span><i aria-hidden="true"></i><span>Artificial intelligence</span><i aria-hidden="true"></i></p></div></div>
+        <dl class="facts wrap">
+            <div><dt>GPA</dt><dd>3.71 / 4.00</dd></div>
+            <div><dt>Graduating</dt><dd>December 2027</dd></div>
+            <div><dt>Based in</dt><dd>Chandler, Arizona</dd></div>
+        </dl>
 
         <!-- About -->
         <section class="block" id="about">
-            <p class="index">(01) About</p>
-            <div class="about">
-                <h2 class="statement">I'm interested in software engineering, data analytics, and AI, and especially in how the three come together to solve meaningful problems.</h2>
-                <p class="story serif">I like building practical things, working with data, and exploring new technology.</p>
-                <dl class="rows">
-                    <div><dt>Looking for</dt><dd>A software engineering or AI/ML role with hands-on work and room to grow</dd></div>
-                    <div><dt>Certificates</dt><dd>Coding With Data <small>Global Career Accelerator, May 2026</small></dd></div>
-                    <div><dt></dt><dd><a href="IBM CAD101EN Certificate _ edX (1).pdf" target="_blank" rel="noopener noreferrer">Web Development with HTML5, CSS3, and JavaScript</a> <small>IBM, Dec. 2024</small></dd></div>
-                </dl>
+            <h2 class="statement wrap">I'm interested in software engineering, data analytics, and AI, and especially in how the three come together to solve meaningful problems.</h2>
+            <div class="about wrap">
+                <figure class="photo photo-palm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/ASU_Palm_Walk_2025.jpg/960px-ASU_Palm_Walk_2025.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/ASU_Palm_Walk_2025.jpg/960px-ASU_Palm_Walk_2025.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/ASU_Palm_Walk_2025.jpg/1280px-ASU_Palm_Walk_2025.jpg 1280w" sizes="(max-width: 860px) 90vw, 46vw" alt="Palm Walk, a path lined with tall palm trees on the ASU Tempe campus" width="1280" height="1700" loading="lazy">
+                    <figcaption>Palm Walk, ASU Tempe campus</figcaption>
+                </figure>
+                <div>
+                    <p class="lead">I like building practical things, working with data, and exploring new technology.</p>
+                    <dl class="rows">
+                        <div><dt>Looking for</dt><dd>A software engineering or AI/ML role with hands-on work and room to grow</dd></div>
+                        <div><dt>Certificates</dt><dd><a href="https://www.credential.net/profile/rithvikuppala555604/wallet" target="_blank" rel="noopener noreferrer">Coding With Data</a> <small>Global Career Accelerator, May 2026</small>
+                            <ul class="certs">
+                                <li><a href="https://www.credential.net/3d0371dc-7015-4458-ac45-70eba6669196" target="_blank" rel="noopener noreferrer">AI Professional Skills</a></li>
+                                <li><a href="https://www.credential.net/5c65183d-4363-4b19-b31c-f71ea56db0af" target="_blank" rel="noopener noreferrer">Python and Data</a></li>
+                                <li><a href="https://www.credential.net/bb1ba0e3-bf9e-4521-861e-61d6105b23e5" target="_blank" rel="noopener noreferrer">Querying Data</a></li>
+                                <li><a href="https://www.credential.net/c20e0927-887b-4f98-9981-5ca98e20867d" target="_blank" rel="noopener noreferrer">Intercultural Skills</a></li>
+                            </ul></dd><dd><a href="IBM CAD101EN Certificate _ edX (1).pdf" target="_blank" rel="noopener noreferrer">Web Development with HTML5, CSS3, and JavaScript</a> <small>IBM, Dec. 2024</small></dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="block" id="skills">
+            <h2 class="wrap">What I work with</h2>
+            <div class="cells">
+                <div class="wrap">
+                <article class="cell">
+                    <svg viewBox="0 0 160 120" aria-hidden="true"><rect x="14" y="16" width="132" height="88" rx="8" fill="#1b212c"/><path d="M58 38L36 60L58 82M102 38L124 60L102 82" fill="none" stroke="#dbe2ec" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 34L72 86" stroke="#e8a35c" stroke-width="8" stroke-linecap="round"/></svg>
+                    <h3>Languages</h3>
+                    <p>Python, Java, SQL, JavaScript, C++, C, C#, HTML, CSS, XML, R, MATLAB</p>
+                </article>
+                <article class="cell">
+                    <svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#3d4656" stroke-width="3"><path d="M28 32L80 20L132 32M28 32L80 60L132 32M28 88L80 60L132 88M28 88L80 100L132 88M28 88L80 20L132 88M28 32L80 100L132 32" fill="none"/></g><g fill="#dbe2ec"><circle cx="28" cy="32" r="10"/><circle cx="28" cy="88" r="10"/><circle cx="80" cy="20" r="10"/><circle cx="80" cy="100" r="10"/></g><g fill="#e8a35c"><circle cx="80" cy="60" r="16"/><circle cx="132" cy="32" r="10"/><circle cx="132" cy="88" r="10"/></g></svg>
+                    <h3>AI and computing</h3>
+                    <p>PyTorch, NumPy, Pandas, Matplotlib, Jupyter, statistical analysis, forecasting</p>
+                </article>
+                <article class="cell">
+                    <svg viewBox="0 0 160 120" aria-hidden="true"><path d="M36 72v22c0 8 20 14 44 14s44-6 44-14V72Z" fill="#dbe2ec"/><ellipse cx="80" cy="72" rx="44" ry="13" fill="#8f9bae"/><path d="M36 48v18c0 8 20 14 44 14s44-6 44-14V48Z" fill="#e8a35c"/><ellipse cx="80" cy="48" rx="44" ry="13" fill="#f3bf88"/><path d="M36 24v18c0 8 20 14 44 14s44-6 44-14V24Z" fill="#dbe2ec"/><ellipse cx="80" cy="24" rx="44" ry="13" fill="#8f9bae"/></svg>
+                    <h3>Backend and data</h3>
+                    <p>REST APIs, PostgreSQL, SQL querying, data pipelines, .NET</p>
+                </article>
+                <article class="cell">
+                    <svg viewBox="0 0 160 120" aria-hidden="true"><rect x="14" y="14" width="132" height="92" rx="8" fill="#dbe2ec"/><path d="M14 36V22a8 8 0 0 1 8-8h116a8 8 0 0 1 8 8v14Z" fill="#e8a35c"/><g fill="#dbe2ec"><circle cx="28" cy="25" r="4"/><circle cx="42" cy="25" r="4"/><circle cx="56" cy="25" r="4"/></g><path d="M32 54h52M32 70h72M32 86h34" stroke="#8f9bae" stroke-width="7" stroke-linecap="round"/><path d="M104 62l30 30-13 1 8 15-9 5-8-15-9 9Z" fill="#0b0d12" stroke="#dbe2ec" stroke-width="3" stroke-linejoin="round"/></svg>
+                    <h3>Tools</h3>
+                    <p>Git/GitHub, Jira, VS Code, Eclipse, Excel</p>
+                </article>
+                </div>
             </div>
         </section>
 
         <!-- Projects -->
-        <section class="block" id="projects">
-            <p class="index">(02) Projects</p>
-            <h2 class="display">Selected <span class="serif">work</span></h2>
-
-            <article class="project" id="wind">
-                <figure>
-                    <svg class="plate" viewBox="0 0 900 600" role="img" aria-label="Stacked area chart of active U.S. wind turbines from 1981 to 2025 by turbine size, reaching about 75,000, most of them medium-sized">
-                        <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3e5ea"/><circle cx="4.500" cy="4.500" r="2.900" fill="#111214"/></pattern></defs>
-                        <rect width="900" height="600" fill="#e3e5ea"/>
-                        <path class="grid" d="M30 442.5H750"/><text x="30" y="435.5">20k</text><path class="grid" d="M30 335.0H750"/><text x="30" y="328.0">40k</text><path class="grid" d="M30 227.5H750"/><text x="30" y="220.5">60k</text><path class="grid" d="M30 120.0H750"/><text x="30" y="113.0">80k</text>
-                        <path class="c-ink" d="M30.0 550.0L46.4 545.0L62.7 545.0L79.1 544.2L95.5 541.6L111.8 541.2L128.2 540.1L144.5 539.3L160.9 537.7L177.3 537.7L193.6 537.7L210.0 537.7L226.4 537.7L242.7 537.6L259.1 537.6L275.5 537.6L291.8 536.4L308.2 535.4L324.5 532.5L340.9 532.3L357.3 523.3L373.6 520.8L390.0 517.7L406.4 517.4L422.7 514.7L439.1 511.8L455.5 503.7L471.8 490.8L488.2 477.6L504.5 470.5L520.9 466.6L537.3 462.9L553.6 462.8L570.0 462.6L586.4 462.4L602.7 462.3L619.1 456.8L635.5 456.7L651.8 456.7L668.2 456.7L684.5 456.6L700.9 456.6L717.3 456.6L733.6 456.6L750.0 456.5L750.0 550.0L733.6 550.0L717.3 550.0L700.9 550.0L684.5 550.0L668.2 550.0L651.8 550.0L635.5 550.0L619.1 550.0L602.7 550.0L586.4 550.0L570.0 550.0L553.6 550.0L537.3 550.0L520.9 550.0L504.5 550.0L488.2 550.0L471.8 550.0L455.5 550.0L439.1 550.0L422.7 550.0L406.4 550.0L390.0 550.0L373.6 550.0L357.3 550.0L340.9 550.0L324.5 550.0L308.2 550.0L291.8 550.0L275.5 550.0L259.1 550.0L242.7 550.0L226.4 550.0L210.0 550.0L193.6 550.0L177.3 550.0L160.9 550.0L144.5 550.0L128.2 550.0L111.8 550.0L95.5 550.0L79.1 550.0L62.7 550.0L46.4 550.0L30.0 550.0Z"/><path class="c-dots" d="M30.0 550.0L46.4 545.0L62.7 545.0L79.1 544.2L95.5 541.6L111.8 541.2L128.2 540.1L144.5 539.2L160.9 537.7L177.3 537.7L193.6 537.7L210.0 537.7L226.4 537.7L242.7 537.6L259.1 537.6L275.5 537.6L291.8 536.4L308.2 535.4L324.5 532.5L340.9 532.2L357.3 523.0L373.6 520.6L390.0 515.8L406.4 515.3L422.7 508.8L439.1 503.3L455.5 487.4L471.8 461.4L488.2 430.8L504.5 414.9L520.9 396.1L537.3 360.9L553.6 357.7L570.0 344.8L586.4 322.1L602.7 303.3L619.1 281.7L635.5 267.6L651.8 251.8L668.2 224.2L684.5 205.9L700.9 195.9L717.3 189.3L733.6 183.6L750.0 181.7L750.0 456.5L733.6 456.6L717.3 456.6L700.9 456.6L684.5 456.6L668.2 456.7L651.8 456.7L635.5 456.7L619.1 456.8L602.7 462.3L586.4 462.4L570.0 462.6L553.6 462.8L537.3 462.9L520.9 466.6L504.5 470.5L488.2 477.6L471.8 490.8L455.5 503.7L439.1 511.8L422.7 514.7L406.4 517.4L390.0 517.7L373.6 520.8L357.3 523.3L340.9 532.3L324.5 532.5L308.2 535.4L291.8 536.4L275.5 537.6L259.1 537.6L242.7 537.6L226.4 537.7L210.0 537.7L193.6 537.7L177.3 537.7L160.9 537.7L144.5 539.3L128.2 540.1L111.8 541.2L95.5 541.6L79.1 544.2L62.7 545.0L46.4 545.0L30.0 550.0Z"/><path class="c-blue" d="M30.0 550.0L46.4 545.0L62.7 545.0L79.1 544.2L95.5 541.6L111.8 541.2L128.2 540.1L144.5 539.2L160.9 537.7L177.3 537.7L193.6 537.7L210.0 537.7L226.4 537.7L242.7 537.6L259.1 537.6L275.5 537.6L291.8 536.4L308.2 535.4L324.5 532.5L340.9 532.2L357.3 523.0L373.6 520.6L390.0 515.6L406.4 515.1L422.7 508.6L439.1 503.1L455.5 487.1L471.8 461.1L488.2 430.4L504.5 414.5L520.9 395.7L537.3 359.9L553.6 356.8L570.0 343.4L586.4 320.2L602.7 299.7L619.1 276.4L635.5 259.7L651.8 240.4L668.2 206.9L684.5 182.8L700.9 168.3L717.3 157.5L733.6 148.1L750.0 146.3L750.0 181.7L733.6 183.6L717.3 189.3L700.9 195.9L684.5 205.9L668.2 224.2L651.8 251.8L635.5 267.6L619.1 281.7L602.7 303.3L586.4 322.1L570.0 344.8L553.6 357.7L537.3 360.9L520.9 396.1L504.5 414.9L488.2 430.8L471.8 461.4L455.5 487.4L439.1 503.3L422.7 508.8L406.4 515.3L390.0 515.8L373.6 520.6L357.3 523.0L340.9 532.2L324.5 532.5L308.2 535.4L291.8 536.4L275.5 537.6L259.1 537.6L242.7 537.6L226.4 537.7L210.0 537.7L193.6 537.7L177.3 537.7L160.9 537.7L144.5 539.2L128.2 540.1L111.8 541.2L95.5 541.6L79.1 544.2L62.7 545.0L46.4 545.0L30.0 550.0Z"/><path class="c-grey" d="M30.0 533.8L46.4 522.7L62.7 512.4L79.1 510.8L95.5 500.8L111.8 496.9L128.2 495.3L144.5 493.8L160.9 490.0L177.3 487.7L193.6 487.7L210.0 487.7L226.4 487.7L242.7 487.3L259.1 486.4L275.5 486.4L291.8 485.1L308.2 484.0L324.5 478.4L340.9 477.9L357.3 467.8L373.6 465.3L390.0 458.6L406.4 457.5L422.7 450.6L439.1 444.6L455.5 428.4L471.8 402.3L488.2 371.3L504.5 355.3L520.9 336.5L537.3 306.0L553.6 312.5L570.0 299.0L586.4 277.1L602.7 270.8L619.1 248.3L635.5 237.1L651.8 221.6L668.2 191.9L684.5 175.0L700.9 162.0L717.3 154.4L733.6 146.0L750.0 144.9L750.0 146.3L733.6 148.1L717.3 157.5L700.9 168.3L684.5 182.8L668.2 206.9L651.8 240.4L635.5 259.7L619.1 276.4L602.7 299.7L586.4 320.2L570.0 343.4L553.6 356.8L537.3 359.9L520.9 395.7L504.5 414.5L488.2 430.4L471.8 461.1L455.5 487.1L439.1 503.1L422.7 508.6L406.4 515.1L390.0 515.6L373.6 520.6L357.3 523.0L340.9 532.2L324.5 532.5L308.2 535.4L291.8 536.4L275.5 537.6L259.1 537.6L242.7 537.6L226.4 537.7L210.0 537.7L193.6 537.7L177.3 537.7L160.9 537.7L144.5 539.2L128.2 540.1L111.8 541.2L95.5 541.6L79.1 544.2L62.7 545.0L46.4 545.0L30.0 550.0Z"/>
-                        <text x="177.3" y="578" text-anchor="middle">1990</text><text x="340.9" y="578" text-anchor="middle">2000</text><text x="504.5" y="578" text-anchor="middle">2010</text><text x="668.2" y="578" text-anchor="middle">2020</text><text class="lab" x="764" y="501.2">Small</text><text class="sub" x="764" y="521.2">up to 1.5 MW</text><text class="lab" x="764" y="317.1">Medium</text><text class="sub" x="764" y="337.1">1.5 to 3 MW</text><text class="lab" x="764" y="162.0">Large</text><text class="sub" x="764" y="182.0">3 to 6 MW</text>
-                        <text class="lab" x="30" y="44">Active U.S. wind turbines by size</text>
-                        <text x="30" y="70">Gray: size not recorded</text>
-                    </svg>
+        <section class="block light" id="projects">
+            <h2 class="wrap">Projects</h2>
+            <div class="projects wrap">
+                <article class="project" id="wind">
+                    <figure class="photo photo-wind">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg/960px-Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg/960px-Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg/1280px-Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg 1280w" sizes="(max-width: 860px) 92vw, 46vw" alt="Wind turbine silhouetted against an orange and blue sky at dusk" width="1280" height="928" loading="lazy">
+                    <figcaption>Wind turbine at dusk in Snowflake, Arizona</figcaption>
                 </figure>
-                <div class="project-text">
-                    <p class="when">Aug. 2025 – Dec. 2025</p>
                     <h3>U.S. Wind Energy Capacity Forecasting Model</h3>
-                    <p>A Python pipeline that cleans historical turbine data, simulates turbines being added and retired, and projects how the U.S. fleet will change over the next 25 years.</p>
-                    <dl class="rows">
-                        <div><dt>Covers</dt><dd>Turbine capacity, generator type, state, and onshore or offshore site</dd></div>
-                        <div><dt>Output</dt><dd>Interactive charts for technical and non-technical audiences</dd></div>
-                    </dl>
+                    <p class="meta">Aug. 2025 – Dec. 2025</p>
+                    <p>A Python pipeline that cleans historical turbine data, simulates turbines being added and retired, and projects how the U.S. fleet will change over the next 25 years. Interactive charts present the results to technical and non-technical audiences.</p>
                     <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Plotly</li></ul>
                     <p class="links"><a href="https://github.com/RithvikU/Wind-Turbine-Forecasting-Model" target="_blank" rel="noopener noreferrer">View code on GitHub</a> <a href="images/wind-forecast-demo.mp4" target="_blank" rel="noopener noreferrer">Watch the demo</a></p>
-                </div>
-            </article>
-
-            <article class="project project-flip" id="language">
-                <figure>
-                    <svg class="plate" viewBox="0 0 900 600" role="img" aria-label="Diagram: two learners in a live peer-to-peer conversation, each also connected to a shared server">
-                        <rect width="900" height="600" fill="#e3e5ea"/>
-                        <path d="M190 190V96H390M710 190V96H510" fill="none" stroke="#111214" stroke-width="2" stroke-dasharray="7 7"/>
-                        <circle cx="190" cy="320" r="130" fill="url(#dots)"/>
-                        <circle cx="710" cy="320" r="130" fill="#2b49ff"/>
-                        <g transform="translate(0 20)" stroke="#111214" stroke-width="9" stroke-linecap="round"><path d="M342 290V310"/><path d="M366 274V326"/><path d="M390 256V344"/><path d="M414 280V320"/><path d="M438 242V358"/><path d="M462 266V334"/><path d="M486 238V362"/><path d="M510 272V328"/><path d="M534 254V346"/><path d="M558 286V314"/></g>
-                        <rect x="390" y="66" width="120" height="60" fill="#111214"/>
-                        <text class="lab" x="450" y="103" text-anchor="middle" style="fill:#fff">Server</text>
-                        <text class="lab" x="190" y="490" text-anchor="middle">Learner</text>
-                        <text class="lab" x="710" y="490" text-anchor="middle">Learner</text>
-                        <text class="lab" x="450" y="556" text-anchor="middle">Live conversation, peer to peer</text>
+                </article>
+                <article class="project" id="language">
+                    <figure class="photo">
+                        <svg class="plate" viewBox="0 0 900 620" role="img" aria-label="Illustration of two people chatting in different languages, with speech bubbles saying hello in Spanish, English, French and Italian">
+                        <rect width="900" height="620" fill="#d9e0ff"/>
+                        <circle cx="450" cy="640" r="330" fill="#b9c5ff"/>
+                        <!-- person on the left -->
+                        <path d="M60 620C60 500 130 440 235 440S410 500 410 620Z" fill="#ffb52e"/>
+                        <path d="M200 380h70v75c0 24-70 24-70 0Z" fill="#a9673f"/>
+                        <path d="M140 420C120 300 150 222 236 222S352 300 330 420C300 440 170 440 140 420Z" fill="#2a1a16"/>
+                        <ellipse cx="238" cy="332" rx="66" ry="80" fill="#c17f54"/>
+                        <path d="M168 330C172 262 210 248 250 252C290 256 306 290 308 326C270 322 236 306 222 282C212 306 190 322 168 330Z" fill="#2a1a16"/>
+                        <circle cx="222" cy="338" r="6" fill="#111214"/><circle cx="272" cy="338" r="6" fill="#111214"/>
+                        <path d="M226 368Q250 394 274 368" fill="none" stroke="#111214" stroke-width="6" stroke-linecap="round"/>
+                        <!-- person on the right -->
+                        <path d="M490 620C490 500 560 440 665 440S840 500 840 620Z" fill="#2b49ff"/>
+                        <path d="M630 380h70v75c0 24-70 24-70 0Z" fill="#e0a883"/>
+                        <ellipse cx="664" cy="332" rx="66" ry="80" fill="#f3c3a0"/>
+                        <path d="M594 330C578 240 630 214 680 222C738 224 752 280 736 334C730 306 720 290 700 284C664 296 620 290 606 296C600 306 598 316 594 330Z" fill="#8a3b1c"/>
+                        <circle cx="630" cy="338" r="6" fill="#111214"/><circle cx="680" cy="338" r="6" fill="#111214"/>
+                        <g fill="none" stroke="#111214" stroke-width="4"><circle cx="630" cy="338" r="20"/><circle cx="680" cy="338" r="20"/><path d="M650 338h10"/></g>
+                        <path d="M630 372Q655 398 680 372" fill="none" stroke="#111214" stroke-width="6" stroke-linecap="round"/>
+                        <!-- speech bubbles -->
+                        <path d="M92 60h226a28 28 0 0 1 28 28v64a28 28 0 0 1-28 28h-40l-34 34-4-34H92a28 28 0 0 1-28-28V88a28 28 0 0 1 28-28Z" fill="#111214"/>
+                        <path d="M578 50h230a28 28 0 0 1 28 28v66a28 28 0 0 1-28 28H664l-6 36-34-36h-46a28 28 0 0 1-28-28V78a28 28 0 0 1 28-28Z" fill="#fff"/>
+                        <path d="M386 196h126a22 22 0 0 1 22 22v38a22 22 0 0 1-22 22H386a22 22 0 0 1-22-22v-38a22 22 0 0 1 22-22Z" fill="#ffb52e"/>
+                        <path d="M400 306h98a22 22 0 0 1 22 22v36a22 22 0 0 1-22 22h-98a22 22 0 0 1-22-22v-36a22 22 0 0 1 22-22Z" fill="#2b49ff"/>
+                        <g class="talk" text-anchor="middle"><text x="205" y="139" fill="#fff" font-size="56">¡Hola!</text><text x="693" y="129" fill="#111214" font-size="56">Hello!</text><text x="449" y="248" fill="#111214" font-size="34">Bonjour!</text><text x="449" y="357" fill="#fff" font-size="34">Ciao!</text></g>
                     </svg>
-                </figure>
-                <div class="project-text">
-                    <p class="when">Oct. 2026 – Present</p>
+                        <figcaption>Live conversation between speakers of different languages</figcaption>
+                    </figure>
                     <h3>Language Learning System through a New Paradigm</h3>
-                    <p>An interactive app that goes beyond traditional language platforms by connecting speakers of different languages for real-time conversation and practice.</p>
-                    <dl class="rows">
-                        <div><dt>Building</dt><dd>The frontend interfaces and the backend services</dd></div>
-                        <div><dt>Goal</dt><dd>Potential commercialization through Arizona State University</dd></div>
-                    </dl>
+                    <p class="meta">Oct. 2026 – Present</p>
+                    <p>An interactive app that goes beyond traditional language platforms by connecting people for real-time conversation and practice. I'm developing the frontend interfaces and backend services, with potential commercialization through Arizona State University.</p>
                     <ul class="tags"><li>P2P networking</li><li>Client-server</li><li>Frontend</li><li>Backend</li></ul>
-                </div>
-            </article>
-        </section>
-
-        <!-- Skills -->
-        <section class="block dark" id="skills">
-            <p class="index">(03) Skills</p>
-            <h2 class="display">What I <span class="serif">work with</span></h2>
-            <div class="skills">
-                <div class="skill">
-                    <h3>Languages</h3>
-                    <ul class="tags"><li>Python</li><li>Java</li><li>SQL</li><li>JavaScript</li><li>C++</li><li>C</li><li>C#</li><li>HTML</li><li>CSS</li><li>XML</li><li>R</li><li>MATLAB</li></ul>
-                </div>
-                <div class="skill">
-                    <h3>AI and computing</h3>
-                    <ul class="tags"><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Jupyter</li><li>Statistical analysis</li><li>Forecasting</li></ul>
-                </div>
-                <div class="skill">
-                    <h3>Backend and data</h3>
-                    <ul class="tags"><li>REST APIs</li><li>PostgreSQL</li><li>SQL querying</li><li>Data pipelines</li><li>.NET</li></ul>
-                </div>
-                <div class="skill">
-                    <h3>Tools</h3>
-                    <ul class="tags"><li>Git/GitHub</li><li>Jira</li><li>VS Code</li><li>Eclipse</li><li>Excel</li></ul>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- Experience -->
         <section class="block" id="experience">
-            <p class="index">(04) Experience</p>
-            <h2 class="display">Experience</h2>
-            <div class="jobs">
+            <div class="split wrap">
+                <h2>Experience</h2>
+                <div>
                 <article class="job">
-                    <p class="when">May 2026 – Present</p>
                     <div>
                         <h3>AI Solutions Engineering Undergraduate Intern</h3>
-                        <p class="org"><span class="serif">Intel Corporation</span> Chandler, Arizona</p>
+                        <p class="meta">Intel Corporation, Chandler, Arizona</p>
+                        <p class="meta">May 2026 – Present</p>
                         <ul>
                             <li>Implementing an automated CI/CD workflow to keep repository files current, streamline change reviews, and securely manage application credentials.</li>
                             <li>Developing an internal AI agent and web platform that lets operations engineers diagnose pipeline issues on their own.</li>
@@ -175,57 +188,88 @@
                             <li>Integrating REST APIs with internal data sources to verify application behavior across automated tests.</li>
                         </ul>
                     </div>
+                    <div class="logo-tile"><img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Intel_logo_2023.svg" alt="Intel logo" width="512" height="199" loading="lazy"></div>
                 </article>
                 <article class="job">
-                    <p class="when">Aug. 2025 – Dec. 2025</p>
                     <div>
                         <h3>Undergraduate Research Assistant</h3>
-                        <p class="org"><span class="serif">Arizona State University</span> Tempe, Arizona</p>
+                        <p class="meta">Arizona State University, Tempe, Arizona</p>
+                        <p class="meta">Aug. 2025 – Dec. 2025</p>
                         <p>Took the lead on the <a href="#wind">wind energy forecasting model</a>, turning large datasets into projections for renewable energy planning.</p>
                     </div>
+                    <div class="logo-tile"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Arizona_State_University_logo.svg" alt="Arizona State University logo" width="512" height="97" loading="lazy"></div>
                 </article>
                 <article class="job">
-                    <p class="when">Nov. 2023 – Apr. 2024</p>
                     <div>
                         <h3>Center Assistant</h3>
-                        <p class="org"><span class="serif">Kumon</span> Gilbert, Arizona</p>
+                        <p class="meta">Kumon, Gilbert, Arizona</p>
+                        <p class="meta">Nov. 2023 – Apr. 2024</p>
                         <p>Tutoring and grading.</p>
                     </div>
+                    <div class="logo-tile"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Kumon_Method_Logo.svg" alt="Kumon logo" width="400" height="93" loading="lazy"></div>
                 </article>
+                </div>
             </div>
         </section>
 
         <!-- Education -->
-        <section class="block grey" id="education">
-            <p class="index">(05) Education</p>
-            <h2 class="display">Education</h2>
-            <article class="school">
-                <p class="degree">B.S.</p>
+        <section class="block" id="education">
+            <div class="panel wrap">
                 <div>
-                    <p class="when">Aug. 2024 – Present</p>
-                    <h3>Computer Science</h3>
-                    <p class="org"><span class="serif">Arizona State University</span> Ira A. Fulton Schools of Engineering</p>
+                    <h2>Education</h2>
+                    <h3>B.S. in Computer Science</h3>
+                    <p class="meta">Arizona State University, Ira A. Fulton Schools of Engineering</p>
+                    <p class="meta">Aug. 2024 – Present</p>
                     <p>Honors student with a specialization in Artificial Intelligence and a minor in Business.</p>
-                    <p><strong>Coursework:</strong> Distributed Software Development, Database Management Systems, Data Structures &amp; Algorithms, Object-Oriented Programming, Intro to Software Engineering, Operating Systems, Programming Languages</p>
+                    <h4>Coursework</h4>
+                    <ul class="checks">
+                        <li>Distributed Software Development</li>
+                        <li>Database Management Systems</li>
+                        <li>Data Structures &amp; Algorithms</li>
+                        <li>Object-Oriented Programming</li>
+                        <li>Intro to Software Engineering</li>
+                        <li>Operating Systems</li>
+                        <li>Programming Languages</li>
+                    </ul>
                 </div>
-            </article>
+                <div class="logo-tile"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Arizona_State_University_logo.svg" alt="Arizona State University logo" width="512" height="97" loading="lazy"></div>
+            </div>
         </section>
 
         <!-- Contact -->
-        <section class="block blue" id="contact">
-            <p class="index">(06) Contact</p>
-            <h2 class="display">Let's work <span class="serif indent">together.</span></h2>
+        <section class="block contact" id="contact">
+            <h2>Let's work together</h2>
             <p class="email"><a href="mailto:rithvik.uppala@outlook.com">rithvik.uppala@outlook.com</a></p>
-            <ul class="contact-links">
-                <li><a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><a href="tel:+14805068412">+1 (480) 506-8412</a></li>
-            </ul>
-            <footer>
-                <p>&copy; 2026 Rithvik Uppala</p>
-                <p><a href="#home">Back to top</a></p>
-            </footer>
+            <p class="actions">
+                <a class="button" href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="button" href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="button" href="tel:+14805068412">+1 (480) 506-8412</a>
+            </p>
+            <svg class="desert" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <defs><linearGradient id="far" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a3342"/><stop offset="1" stop-color="#10141c"/></linearGradient><linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3bf88"/><stop offset="1" stop-color="#c9693a"/></linearGradient></defs>
+                <circle cx="1080" cy="190" r="104" fill="url(#sun)"/>
+                <path d="M0 250L150 150L270 215L430 105L600 225L760 160L930 240L1100 150L1260 220L1440 130V330H0Z" fill="url(#far)"/>
+                <g fill="#aab6c8"><g transform="translate(560 330) scale(0.95)"><path d="M-4 0L-2 -190H2L4 0Z"/><g transform="translate(0 -190) scale(.34)"><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(120)"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(240)"/><circle r="19"/></g></g><g transform="translate(690 330) scale(0.7)"><path d="M-4 0L-2 -190H2L4 0Z"/><g transform="translate(0 -190) scale(.34)"><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(120)"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(240)"/><circle r="19"/></g></g><g transform="translate(800 330) scale(0.85)"><path d="M-4 0L-2 -190H2L4 0Z"/><g transform="translate(0 -190) scale(.34)"><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(120)"/><path d="M0 -14C10 -60 16 -120 6 -300C-2 -310 -8 -300 -10 -280C-16 -180 -16 -70 -10 -10Z" transform="rotate(240)"/><circle r="19"/></g></g></g>
+                <path d="M0 285Q360 235 760 280T1440 262V330H0Z" fill="#07090d"/>
+                <g fill="#07090d"><g transform="translate(180 330) scale(1.15)"><path d="M-14 0V-150a14 14 0 0 1 28 0V0ZM-14 -50h-22a22 22 0 0 1-22-22v-34a10 10 0 0 1 20 0v30a6 6 0 0 0 6 6h18ZM14 -70h20a22 22 0 0 0 22-22v-24a10 10 0 0 0-20 0v20a6 6 0 0 1-6 6h-16Z"/></g><g transform="translate(330 330) scale(0.7)"><path d="M-14 0V-150a14 14 0 0 1 28 0V0ZM-14 -50h-22a22 22 0 0 1-22-22v-34a10 10 0 0 1 20 0v30a6 6 0 0 0 6 6h18ZM14 -70h20a22 22 0 0 0 22-22v-24a10 10 0 0 0-20 0v20a6 6 0 0 1-6 6h-16Z"/></g><g transform="translate(1240 330) scale(1.3)"><path d="M-14 0V-150a14 14 0 0 1 28 0V0ZM-14 -50h-22a22 22 0 0 1-22-22v-34a10 10 0 0 1 20 0v30a6 6 0 0 0 6 6h18ZM14 -70h20a22 22 0 0 0 22-22v-24a10 10 0 0 0-20 0v20a6 6 0 0 1-6 6h-16Z"/></g><g transform="translate(1010 330) scale(0.6)"><path d="M-14 0V-150a14 14 0 0 1 28 0V0ZM-14 -50h-22a22 22 0 0 1-22-22v-34a10 10 0 0 1 20 0v30a6 6 0 0 0 6 6h18ZM14 -70h20a22 22 0 0 0 22-22v-24a10 10 0 0 0-20 0v20a6 6 0 0 1-6 6h-16Z"/></g></g>
+            </svg>
         </section>
     </main>
+
+    <footer>
+        <div class="footer-row wrap">
+            <p>&copy; 2026 Rithvik Uppala</p>
+            <details>
+                <summary>Photo credits</summary>
+                <ul>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:ASU_Palm_Walk_2025.jpg" target="_blank" rel="noopener noreferrer">Palm Walk</a> by Sammi Brie, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a></li>
+                    <li><a href="https://commons.wikimedia.org/wiki/File:Wind_turbine_at_dusk%2C_Snowflake%2C_AZ.jpg" target="_blank" rel="noopener noreferrer">Wind turbine at dusk</a> by TLPOSCHARSKY, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                </ul>
+                <p>Photos from Wikimedia Commons, cropped to fit. Logos are trademarks of their owners.</p>
+            </details>
+            <p><a href="#home">Back to top</a></p>
+        </div>
+        <p class="wordmark" aria-hidden="true">Rithvik</p>
+    </footer>
 </body>
 </html>

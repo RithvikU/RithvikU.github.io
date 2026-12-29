@@ -9,7 +9,7 @@ menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('ope
 menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
 
-// Split the About statement into words so they can darken as the reader scrolls
+// Split the About statement into words so they can brighten as the reader scrolls
 const statement = document.querySelector('.statement');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm) {
@@ -17,16 +17,14 @@ if (!calm) {
 }
 const words = [...statement.querySelectorAll('span')];
 
-// Highlight the current section, fill the progress bar
+// Highlight the current section
 const links = [...menu.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.getAttribute('href')));
-const progress = document.querySelector('.progress');
 let queued = false;
 const update = () => {
     queued = false;
     const page = document.documentElement;
     const room = page.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${room > 0 ? scrollY / room : 0})`;
 
     let current = -1;
     sections.forEach((section, i) => { if (section.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
