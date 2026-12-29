@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning System through a New Paradigm | Rithvik Uppala</title>
+    <meta name="description" content="A video-first app that teaches English and Mandarin verbs in seven stages, from watching clips to a live voice call.">
+    <meta name="theme-color" content="#0a0c11">
+    <meta property="og:title" content="Language Learning System through a New Paradigm | Rithvik Uppala">
+    <meta property="og:description" content="A video-first app that teaches English and Mandarin verbs in seven stages, from watching clips to a live voice call.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/favicon.svg?v=8" type="image/svg+xml">
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Raise the number after ?v= whenever project.css or site.js changes, so browsers load the new copy -->
+    <link rel="stylesheet" href="project.css?v=15">
+    <script src="vendor/three.min.js?v=2" defer></script>
+    <script src="site.js?v=16" defer></script>
+</head>
+<body data-home="index.html">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <p class="notice">Open to software engineering and AI/ML roles. <a href="index.html#contact">Get in touch</a></p>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="logo" href="index.html#home">Rithvik <span>Uppala</span></a>
+            <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+            <nav id="menu" aria-label="Primary">
+                <ul>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#skills">Skills</a></li>
+                    <li class="has-more"><button type="button" aria-expanded="false">Projects</button>
+                        <ul>
+                            <li><a href="index.html#projects">Overview</a></li>
+                            <li><a href="wind-forecasting.html">Wind energy forecasting</a></li>
+                            <li><a href="language-learning.html">Language learning system</a></li>
+                        </ul></li>
+                    <li class="has-more"><button type="button" aria-expanded="false">Background</button>
+                        <ul>
+                            <li><a href="index.html#experience">Experience</a></li>
+                            <li><a href="index.html#education">Education</a></li>
+                            <li><a href="index.html#certificates">Certificates</a></li>
+                        </ul></li>
+                </ul>
+            </nav>
+            <a class="button" href="Resume - Rithvik Uppala.pdf" download>Download resume</a>
+        </div>
+    </header>
+
+    <main id="main" class="project-page">
+        <section class="hero project-hero">
+            <div class="globe wide"><canvas data-globe data-land="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAfAP8HAAAAAAAAAAAAAAAAAAAAAADo//z//wcAAAAAAAACAAAAAAAAAAAAhvvw//8PAPABAAAAwAMAAAAAAAAAwADkw////wEABAAAAABgAAAAAAAAAADAUT8A/v8PAAAAAAwA/j8AuAEAAAAAcBHtDcD/fwAAAAAwAPz/fwMAABCAAQD5w/wD8P8FAAAcAIL7//9//xOAAP/ff0668QD/HwAA+A8At///////v3/w/////x8++B8AAOD/1//7////////jP////+/+AE/gAcAn9f//////////w/w/////wEs4AEAAHz+////////////gL////8HeAAcAADg5///////////9ADgAf7/f4AnAAAAAH78////////H0QAAAiA//8f8AcAAIBB4////////38ADwAQAOD//5//AQAAHAT/////////A3AAAAAA/v//+T8AAGDz//////////8DAQAAAMD/////AwAAsP//////////LwAAAAAA6P///2IAAAD+//////////8CAAAAAAD///8/CAAA4P//////////JwAAAAAA8P///wYAAAD+/unz/////z8AAAAAAAD///8HAAAA/pgPPP//////MQAAAAAA8P//PwAAAMBD9v7n/////wcBAAAAAAD///8AAAAAPkD7f/7///8hEAAAAAAA4P//DwAAAIDhAv/n////f8YAAAAAAAD8//8AAAAA+AdE//////8jDwAAAAAAgP//AwAAAMD/APD/////PxgAAAAAAADw/x8AAAAA/n/v//////8HAAAAAAAAAPwDAgAAAOD////7////fwAAAAAAAACgHyAAAACA//9/f/7///8DAAAAAAAAAPQBAAAAAPj//+cv+P//PwAAAAAAAAAAHjAAAADA/////g/+//8EAAAAAAAAAOBhCAAAAP7//99/4D//AAAAAAAAAAAAPAMEAADA////+Qf84BcAAAAAAAAAAAA/AAAAAPz//58fgAf+QAAAAAAAAAAAAA8AAADg////ewA4gA8EAAAAAAAAAADAAAAAAPz//38BgAP4QQAAAAAAAAAAAAgPAADA////zwAwgAwQAAAAAAAAAAAA9Q8AAPj///8HAAVIAAAAAAAAAAAAAID/AQAA////fwBAAAAQAAAAAAAAAAAA+P8AAGDh//8DAAA0GAAAAAAAAAAAAID/HwAAAPj/HwAAgMIBAAAAAAAAAAAA/P8BAACA//8AAAAYXgAAAAAAAAAAAMD/fwAAAPz/BwAAAOOBAQAAAAAAAAAA/P8/AACA/z8AAABgbtQBAAAAAAAAAOD//w8AAPD/AwAAAAQIeAAAAAAAAAAA/P//AQAA/z8AAACAA4APAQAAAAAAAID//w8AAPD/AwAAAAARsEAAAAAAAAAA+P9/AAAA/j8AAAAAAAAAAAAAAAAAAAD//wcAAPD/QwAAAACAIwAAAAAAAAAA8P9/AAAA/z8EAAAAAD8GIAAAAAAAAAD8/wMAAPD/cQAAAAD4ZwAAAAAAAAAAgP8/AAAA/w8HAAAAgP8HAAAAAAAAAAD4/wMAAOD/MAAAAAD//wEBAAAAAAAAgP8PAAAA/g8DAAAA+P8fAAAAAAAAAAD4PwAAAOB/EAAAAID//wMAAAAAAAAAgP8DAAAA/AMAAAAA+P9/AAAAAAAAAAD8HwAAAMA/AAAAAID//wcAAAAAAAAAwP8BAAAA+AEAAAAA8P9/AAAAAAAAAAD8DwAAAIAPAAAAAAAP/gMAAAAAAAAAwB8AAAAAAAAAAAAAEIAfAAEAAAAAAAD+AwAAAAAAAAAAAAAA8AEgAAAAAAAA4AcAAAAAAAAAAAAAAAAAAAYAAAAAAABeAAAAAAAAAAAAAAAAwAAwAAAAAAAAwAMAAAAAAAAAAAAAAAAIgAEAAAAAAAAeAAAAAAAAAAAAAAAAAAAMAAAAAAAA4AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAABAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" role="img" aria-label="Globe you can spin, with an arc linking an English speaker and a Mandarin speaker"></canvas><p class="hello" aria-hidden="true"></p></div>
+            <div class="wrap">
+                <div>
+                    <h1>Language Learning System through a New Paradigm</h1>
+                    <p class="actions">
+                        <a class="button solid" href="https://cse472-language-learning.vercel.app/" target="_blank" rel="noopener noreferrer">Try the app</a>
+                        <a class="button" href="https://github.com/RithvikU/Language-Learning-System-through-a-New-Paradigm" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+            <dl class="facts wrap">
+                <div><dt>When</dt><dd>Oct. 2026 – Present</dd></div>
+                <div><dt>Where</dt><dd>Arizona State University</dd></div>
+                <div><dt>Team</dt><dd>Two developers</dd></div>
+                <div><dt>Built with</dt><dd>TypeScript, React, Tailwind, WebRTC, Zod</dd></div>
+            </dl>
+
+        <section class="about">
+            <h2 class="statement">You learned your first language by watching people do things, not by reading a word list. This app starts the same way.</h2>
+        </section>
+
+        <section class="stage-block" data-light>
+            <div class="wrap">
+                <div class="head"><h2>Seven stages, from watching to doing</h2><p>Each stage unlocks when you pass the one before it. Pick one to see it.</p></div>
+                <div class="stages">
+                    <ol>
+                        <li><button type="button" aria-expanded="true"><strong>Learn</strong></button><p>Watch 21 kitchen verbs, each taught with a short video instead of a translation.</p></li>
+                        <li><button type="button" aria-expanded="false"><strong>Translate</strong></button><p>Match each verb with its translation. Three mistakes restart the stage.</p></li>
+                        <li><button type="button" aria-expanded="false"><strong>Match</strong></button><p>Pair each verb with what it acts on, one group at a time.</p></li>
+                        <li><button type="button" aria-expanded="false"><strong>Sequence</strong></button><p>Pick the right verb for each step of a recipe, then put the steps in order.</p></li>
+                        <li><button type="button" aria-expanded="false"><strong>Phrases</strong></button><p>Choose the word that completes each phrase, as in "put in the ice cream".</p></li>
+                        <li><button type="button" aria-expanded="false"><strong>Speak</strong></button><p>Two learners on two devices take turns asking and answering over a live voice call.</p></li>
+                        <li><button type="button" aria-expanded="false"><strong>Make It</strong></button><p>Tell Chef Koda how to make a milkshake. Get a step out of order and the kitchen suffers for it.</p></li>
+                    </ol>
+                    <div class="screens">
+                        <img class="on" src="images/app-learn.webp" alt="The Learn stage of the app" width="1500" height="1008" loading="lazy">
+                        <img src="images/app-quiz.webp" alt="The Translate stage of the app" width="1500" height="1008" loading="lazy">
+                        <img src="images/app-match.webp" alt="The Match stage of the app" width="1500" height="1008" loading="lazy">
+                        <img src="images/app-sequence.webp" alt="The Sequence stage of the app" width="1500" height="1008" loading="lazy">
+                        <img src="images/app-phrases.webp" alt="The Phrases stage of the app" width="1500" height="1008" loading="lazy">
+                        <img src="images/app-speak.webp" alt="The Speak stage of the app" width="1500" height="1008" loading="lazy">
+                        <img src="images/app-game.webp" alt="The Make It stage of the app" width="1500" height="1008" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter wrap">
+            <h2>What I built</h2>
+                <ol class="steps">
+                    <li><h3>The practice stages</h3><p>I built the first versions of Translate, Match, Sequence, and Phrases: the quizzes, the mistake limits, and the restarts.</p></li>
+                    <li><h3>Two languages, both ways</h3><p>I added the choice of native and target language, a full Mandarin interface, and a module for English speakers learning Mandarin.</p></li>
+                    <li><h3>The look and the rewards</h3><p>I redesigned the app with its home screen, stage locks, points, badges, and Koda, the wolf who cheers you on.</p></li>
+                    <li><h3>Working as a team</h3><p>My teammate built the first prototype, the live voice stage, the milkshake game, and the learner analytics. We merged our work through pull requests.</p></li>
+                </ol>
+        </section>
+
+        <section class="chapter wrap">
+            <h2>Under the hood</h2>
+                <ol class="steps">
+                    <li><h3>Voice without a middleman</h3><p>Two browsers connect directly with WebRTC, so learners hear each other peer to peer. A server only helps them find each other.</p></li>
+                    <li><h3>Lessons are data</h3><p>Every word list, recipe, and phrase lives in a JSON file that is checked against a schema. Adding a topic means adding a file.</p></li>
+                    <li><h3>Logic that can move</h3><p>The learning rules sit in their own package with no interface code, so a mobile app could reuse them.</p></li>
+                </ol>
+        </section>
+
+        <section class="next">
+            <p class="muted">Next project</p>
+            <h2><a href="wind-forecasting.html">U.S. Wind Energy Capacity Forecasting Model</a></h2>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div><h2>Site</h2><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a></div>
+            <div><h2>Background</h2><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="index.html#certificates">Certificates</a></div>
+            <div><h2>Elsewhere</h2><a href="https://github.com/RithvikU" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rithvikuppala/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:rithvik.uppala@outlook.com">Email</a></div>
+            <div><h2>Chandler, Arizona</h2><p>&copy; 2026 Rithvik Uppala</p><p>Logos are trademarks of their owners.</p><button class="motion" type="button">Pause motion</button></div>
+        </div>
+        <p class="wordmark" aria-hidden="true">RITHVIK</p>
+    </footer>
+
+    <button class="ask" type="button" hidden>Ask about my work or background</button>
+    <dialog class="chatbox" aria-labelledby="chat-title">
+        <button class="close" type="button" aria-label="Close">&times;</button>
+        <canvas data-cloud aria-hidden="true"></canvas>
+        <h2 id="chat-title">What would you like to know?</h2>
+        <div class="log" aria-live="polite"></div>
+        <div class="suggest"></div>
+        <form method="dialog">
+            <label class="hidden" for="question">Your question</label>
+            <input id="question" type="text" autocomplete="off" maxlength="200" placeholder="Try: what is he building at Intel?">
+            <button class="button solid" type="submit">Ask</button>
+        </form>
+        <p class="muted">These are prepared answers based on my resume. Nothing you type leaves this page.</p>
+    </dialog>
+    <div class="cursor" aria-hidden="true"></div>
+</body>
+</html>

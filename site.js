@@ -5,6 +5,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 1001px)');
 const hovers = matchMedia('(hover: hover)').matches;
 const root = document.documentElement;
+const home = document.body.dataset.home || '';   // set on project pages, so links lead back to index.html
 
 /* ---------- Menus ---------- */
 const menuButton = $('.menu-button');
@@ -38,7 +39,7 @@ document.addEventListener('keydown', event => {
 const parts = [];
 let paused = calm;
 let clock = 0;
-let gust = 0;                                   // rises with cursor and scroll speed, spins the turbines faster
+let gust = 0;                                   // rises with cursor and scroll speed
 const pointer = { x: innerWidth * 0.6, y: innerHeight * 0.4 };
 const soft = { x: 0.1, y: -0.1 };               // smoothed cursor position, from -0.5 to 0.5
 const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -86,6 +87,7 @@ const fit = canvas => {
 };
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
+const smooth = t => t * t * (3 - 2 * t);
 const css = (color, alpha = 1) => `rgb(${color.map(Math.round).join(' ')} / ${alpha})`;
 
 /* ---------- Landscapes: hills and turbines, used for the wind project and the ending ---------- */
@@ -217,54 +219,121 @@ const drawLandscape = (canvas, turbines, light, step) => {
 };
 
 
-/* ---------- Interactive wind scene ---------- */
+/* ---------- Interactive wind scene (wind project page) ---------- */
 const reel = $('.reel');
 const reelFrame = $('.reel-frame');
-const reelCanvas = $('[data-landscape]');
-const year = $('#year');
-const totals = year.dataset.totals.split(',').map(Number);
-const yearLabel = $('.count-year');
-const numberLabel = $('.count-number');
-const field = makeTurbines();
-let shownYear = calm ? 2025 : 1981;
-let tour = !calm;
-let light = calm ? 0.62 : 0;
-const showYear = value => {
-    shownYear = value;
-    const whole = Math.round(value);
-    if (+yearLabel.value !== whole) {
-        yearLabel.value = whole;
-        numberLabel.textContent = totals[whole - 1981].toLocaleString('en-US');
-    }
-    if (+year.value !== whole) year.value = whole;
-    year.style.setProperty('--fill', `${((value - 1981) / 44) * 100}%`);
-};
-showYear(shownYear);
-year.addEventListener('input', () => { tour = false; showYear(+year.value); });
-animate(reel, (step, real) => {
-    if (tour && paused) { tour = false; showYear(2025); }
-    if (tour && reel.getBoundingClientRect().top < innerHeight * 0.4) {
-        showYear(Math.min(shownYear + real * 7.5, 2025));
-        if (shownYear >= 2025) tour = false;
-    }
-    const wanted = Math.round(totals[Math.round(shownYear) - 1981] / 1000);
-    field.forEach(turbine => {
-        const goal = turbine.rank < wanted ? 1 : 0;
-        turbine.grown = paused ? goal : turbine.grown + (goal - turbine.grown) * Math.min(1, real * 4.5);
+const startWind = () => {
+    const reelCanvas = $('[data-landscape]');
+    const year = $('#year');
+    const totals = year.dataset.totals.split(',').map(Number);
+    const yearLabel = $('.count-year');
+    const numberLabel = $('.count-number');
+    const field = makeTurbines();
+    let shownYear = calm ? 2025 : 1981;
+    let tour = !calm;
+    let light = calm ? 0.62 : 0;
+    const showYear = value => {
+        shownYear = value;
+        const whole = Math.round(value);
+        if (+yearLabel.value !== whole) {
+            yearLabel.value = whole;
+            numberLabel.textContent = totals[whole - 1981].toLocaleString('en-US');
+        }
+        if (+year.value !== whole) year.value = whole;
+        year.style.setProperty('--fill', `${((value - 1981) / 44) * 100}%`);
+    };
+    showYear(shownYear);
+    year.addEventListener('input', () => { tour = false; showYear(+year.value); });
+    animate(reel, (step, real) => {
+        if (tour && paused) { tour = false; showYear(2025); }
+        if (tour && reel.getBoundingClientRect().top < innerHeight * 0.4) {
+            showYear(Math.min(shownYear + real * 7.5, 2025));
+            if (shownYear >= 2025) tour = false;
+        }
+        const wanted = Math.round(totals[Math.round(shownYear) - 1981] / 1000);
+        field.forEach(turbine => {
+            const goal = turbine.rank < wanted ? 1 : 0;
+            turbine.grown = paused ? goal : turbine.grown + (goal - turbine.grown) * Math.min(1, real * 4.5);
+        });
+        const goalLight = ((shownYear - 1981) / 44) * 0.62;
+        light = paused ? goalLight : light + (goalLight - light) * Math.min(1, real * 3);
+        drawLandscape(reelCanvas, field, light, step);
     });
-    const goalLight = ((shownYear - 1981) / 44) * 0.62;
-    light = paused ? goalLight : light + (goalLight - light) * Math.min(1, real * 3);
-    drawLandscape(reelCanvas, field, light, step);
+};
+if (reel) startWind();
+
+/* ---------- U.S. map: every county with a wind turbine, from the project's data ---------- */
+$$('[data-map]').forEach(map => {
+    const cells = atob(map.dataset.land);
+    const counties = JSON.parse($('#county-data').textContent);
+    const tip = $('.map-tip', map.parentElement);
+    const states = {};
+    counties.forEach(county => { const state = county[3].slice(-2); states[state] = (states[state] || 0) + county[2]; });
+    let shown = calm ? 1 : 0;
+    let mouse = null;
+    map.addEventListener('pointermove', event => { const box = map.getBoundingClientRect(); mouse = [event.clientX - box.left, event.clientY - box.top]; });
+    map.addEventListener('pointerleave', () => { mouse = null; });
+    animate(map, (step, real) => {
+        const { ctx, w, h } = fit(map);
+        const scale = Math.min(w / 975, h / 610) * 0.96;
+        const left = (w - 975 * scale) / 2;
+        const top = (h - 610 * scale) / 2;
+        shown = Math.min(1, shown + (paused ? 1 : real * 0.55));
+        const dark = !root.classList.contains('light') || map.closest('.shots');
+        const near = (x, y) => (mouse ? Math.exp(-((x - mouse[0]) ** 2 + (y - mouse[1]) ** 2) / 5200) : 0);
+        for (let row = 0; row < 81; row++) {
+            for (let column = 0; column < 130; column++) {
+                const cell = row * 130 + column;
+                if (!(cells.charCodeAt(cell >> 3) & (1 << (cell & 7)))) continue;
+                const x = left + (column + 0.5 + (row % 2) / 2) * 7.5 * scale;
+                const y = top + (row + 0.5) * 7.5 * scale;
+                const lit = near(x, y);
+                ctx.fillStyle = dark ? `rgb(176 200 240 / ${0.2 + lit * 0.6})` : `rgb(40 60 100 / ${0.2 + lit * 0.5})`;
+                const size = scale * (1.35 + lit * 1.5);
+                ctx.fillRect(x - size, y - size, size * 2, size * 2);
+            }
+        }
+        let best = null;
+        let bestGap = 20;
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+        counties.forEach(([cx, cy, count, name], i) => {
+            const grow = smooth(clamp(shown * 2.2 - (cx / 975) * 1.2, 0, 1));
+            if (!grow) return;
+            const x = left + cx * scale;
+            const y = top + cy * scale;
+            const size = Math.sqrt(count) * 0.42 * scale * grow * (1 + 0.05 * Math.sin(clock * 1.6 + i));
+            const glow = ctx.createRadialGradient(x, y, 0, x, y, size * 2.6 + 2);
+            glow.addColorStop(0, `rgb(255 190 110 / ${0.85 * grow})`);
+            glow.addColorStop(0.3, `rgb(255 150 60 / ${0.42 * grow})`);
+            glow.addColorStop(1, 'rgb(255 130 40 / 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(x - size * 3 - 2, y - size * 3 - 2, size * 6 + 4, size * 6 + 4);
+            if (mouse) {
+                const gap = Math.hypot(x - mouse[0], y - mouse[1]) - size * 0.6;
+                if (gap < bestGap) { bestGap = gap; best = [x, y, size, name, count]; }
+            }
+        });
+        ctx.globalCompositeOperation = 'source-over';
+        if (!tip) return;
+        tip.style.opacity = best ? 1 : 0;
+        if (!best) return;
+        const [x, y, size, name, count] = best;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(x, y, size + 6, 0, 6.28);
+        ctx.stroke();
+        $('strong', tip).textContent = name;
+        $('span', tip).textContent = `${count.toLocaleString('en-US')} turbine${count === 1 ? '' : 's'}`;
+        tip.style.transform = `translate(${clamp(x - tip.offsetWidth / 2, 0, w - tip.offsetWidth)}px, ${Math.max(0, y - size - tip.offsetHeight - 16)}px)`;
+    });
 });
-const dusk = $('[data-dusk]');
-const duskField = makeTurbines();
-duskField.forEach(turbine => { turbine.grown = 1; });
-animate(dusk, step => { if (dusk.classList.contains('on')) drawLandscape(dusk, duskField, 1, step); });
 
 /* ---------- Globe ---------- */
 const globe = $('[data-globe]');
 const hello = $('.hello');
-const point = (lat, lon) => {
+const startGlobe = () => {
+    const point = (lat, lon) => {
     const a = (lat * Math.PI) / 180;
     const o = (lon * Math.PI) / 180;
     return [Math.cos(a) * Math.sin(o), Math.sin(a), Math.cos(a) * Math.cos(o)];
@@ -280,48 +349,46 @@ for (let row = 0; row < 90; row++) {
     }
 }
 
-const places = [
-    ['¡Hola!', 'es', 19.4, -99.1], ['Hello!', 'en', 33.4, -112], ['Bonjour !', 'fr', 48.9, 2.3],
-    ['مرحبا!', 'ar', 30, 31.2], ['नमस्ते!', 'hi', 28.6, 77.2], ['你好！', 'zh', 39.9, 116.4],
-    ['こんにちは！', 'ja', 35.7, 139.7], ['Olá!', 'pt', -23.5, -46.6], ['Habari!', 'sw', -1.3, 36.8],
-].map(([word, lang, lat, lon]) => ({ word, lang, lat, lon, at: point(lat, lon) }));
-let spin = 0;                                   // longitude and latitude facing the viewer
-let lean = 18;
-let spinSpeed = 0;
-let target = null;
-let chosen = 0;
-let since = 0;
-let held = false;
-const choose = index => {
-    chosen = index;
-    since = 0;
-    target = { lon: places[index].lon + 14, lat: clamp(places[index].lat * 0.6, -25, 35) };
-    hello.textContent = places[index].word;
-    hello.lang = places[index].lang;
-};
-choose(0);
-spin = -target.lon;
-globe.addEventListener('pointerdown', event => { held = true; target = null; globe.setPointerCapture(event.pointerId); });
-globe.addEventListener('pointermove', event => {
-    if (!held) return;
-    spinSpeed = event.movementX * 0.32;
-    spin += spinSpeed;
-    lean = clamp(lean + event.movementY * 0.2, -50, 60);
-});
-['pointerup', 'pointercancel'].forEach(name => globe.addEventListener(name, () => { held = false; since = 0; }));
-animate(globe, (step, real) => {
-    if (!globe.parentElement.classList.contains('on')) return;
-    since += held ? 0 : step;
-    if (since > 4.2) choose((chosen + 1) % places.length);
-    if (target) {
-        const gap = ((((-target.lon - spin) % 360) + 540) % 360) - 180;
-        spin += gap * Math.min(1, step * 2.6);
-        lean += (target.lat - lean) * Math.min(1, step * 2.6);
-    } else if (!held) {
-        spinSpeed *= Math.exp(-real * 1.6);
+    const places = [
+        ['Hello!', 'en', 33.4, -112], ['你好！', 'zh', 31.2, 121.5],
+    ].map(([word, lang, lat, lon]) => ({ word, lang, lat, lon, at: point(lat, lon) }));
+    let spin = 0;                                   // longitude and latitude facing the viewer
+    let lean = 18;
+    let spinSpeed = 0;
+    let target = null;
+    let chosen = 0;
+    let since = 0;
+    let held = false;
+    const choose = index => {
+        chosen = index;
+        since = 0;
+        target = { lon: places[index].lon + (index ? 30 : -30), lat: 34 };
+        hello.textContent = places[index].word;
+        hello.lang = places[index].lang;
+    };
+    choose(0);
+    spin = -target.lon;
+    globe.addEventListener('pointerdown', event => { held = true; target = null; globe.setPointerCapture(event.pointerId); });
+    globe.addEventListener('pointermove', event => {
+        if (!held) return;
+        spinSpeed = event.movementX * 0.32;
         spin += spinSpeed;
-    }
-    const { ctx, w, h } = fit(globe);
+        lean = clamp(lean + event.movementY * 0.2, -50, 60);
+    });
+    ['pointerup', 'pointercancel'].forEach(name => globe.addEventListener(name, () => { held = false; since = 0; }));
+    animate(globe, (step, real) => {
+        if (globe.parentElement.matches('.shot:not(.on)')) return;
+        since += held ? 0 : step;
+        if (since > 4.2) choose((chosen + 1) % places.length);
+        if (target) {
+            const gap = ((((-target.lon - spin) % 360) + 540) % 360) - 180;
+            spin += gap * Math.min(1, step * 2.6);
+            lean += (target.lat - lean) * Math.min(1, step * 2.6);
+        } else if (!held) {
+            spinSpeed *= Math.exp(-real * 1.6);
+            spin += spinSpeed;
+        }
+        const { ctx, w, h } = fit(globe);
     const R = Math.min(w, h) * 0.43;
     const cx = w / 2;
     const cy = h / 2;
@@ -396,11 +463,11 @@ animate(globe, (step, real) => {
     hello.style.opacity = z > 0.12 ? 1 : 0;
     hello.style.transform = `translate(${clamp(x + 6, 0, Math.max(0, w - hello.offsetWidth - 20)).toFixed(1)}px, ${clamp(y - hello.offsetHeight - 10, 0, h).toFixed(1)}px)`;
 });
-
+};
+if (globe) startGlobe();
 
 /* ---------- 3D objects ---------- */
 const lerp = (a, b, t) => a + (b - a) * t;
-const smooth = t => t * t * (3 - 2 * t);
 /* One turbine blade: round at the root, wide and twisted, then tapering to a thin tip */
 const bladeGeometry = (length = 6.4) => {
     const along = 72;
@@ -459,6 +526,7 @@ const start3D = () => {
 
     /* Every 3D view shares this one renderer and is copied onto its own canvas */
     const view = (canvas, distance, build, when = () => true) => {
+        if (!canvas) return;
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
         camera.position.z = distance;
@@ -496,28 +564,62 @@ const start3D = () => {
         return rotor;
     };
 
-    /* Home: a turbine so close that its blades sweep past like a sculpture */
-    view($('[data-hero]'), 9.4, scene => {
-        scene.fog = new THREE.Fog('#0a0c11', 8, 17);
-        const rotor = makeRotor(metal('#6c788e', 0.3));
+    /* The site's sculpture: a row of thin metal plates that twists like a wave.
+       Copper pulses run through it like signals, and it ripples near the cursor. */
+    const makeWave = ({ count = 92, length = 17, height = 3.5, twist = 3.6, color = '#77859e', bend = 1.25 }) => {
+        const plate = new THREE.BoxGeometry(0.055, height, 0.9, 1, 14, 6);
+        const spots = plate.attributes.position;
+        for (let i = 0; i < spots.count; i++) {              // round the ends so the light slides along them
+            const y = spots.getY(i) / (height / 2);
+            spots.setZ(i, spots.getZ(i) * Math.sqrt(Math.max(1 - Math.pow(Math.abs(y), 5), 0.02)));
+        }
+        plate.computeVertexNormals();
+        const wave = new THREE.InstancedMesh(plate, metal('#ffffff', 0.27), count);
+        const place = new THREE.Object3D();
+        const cool = new THREE.Color(color);
+        const hot = new THREE.Color('#ff9a3d');
+        const tint = new THREE.Color();
+        wave.frustumCulled = false;
+        wave.move = (time, focus = 0, lift = 0) => {
+            for (let i = 0; i < count; i++) {
+                const t = i / (count - 1);
+                const near = Math.exp(-Math.pow((t - focus) * 6, 2));
+                const angle = t * twist + Math.sin(time * 0.32 + t * 4.2) * 0.42 + near * lift;
+                place.position.set((t - 0.5) * length, Math.sin(t * Math.PI * 2 * 0.8 + time * 0.25) * bend, Math.cos(t * 5 + time * 0.2) * 0.8 + near * 0.9);
+                place.rotation.set(angle, 0.5 + Math.sin(t * 3 + time * 0.18) * 0.22, 0);
+                place.scale.set(1, 0.72 + 0.34 * Math.sin(t * Math.PI) + near * 0.16, 1);
+                place.updateMatrix();
+                wave.setMatrixAt(i, place.matrix);
+                const pulse = Math.max(...[0, 0.5].map(shift => Math.exp(-Math.pow((((time * 0.055 + shift) % 1) * 1.3 - 0.15 - t) * 26, 2))));
+                wave.setColorAt(i, tint.copy(cool).lerp(hot, pulse));
+            }
+            wave.instanceMatrix.needsUpdate = true;
+            wave.instanceColor.needsUpdate = true;
+        };
+        return wave;
+    };
+
+    /* Home */
+    view($('[data-hero]'), 10.5, scene => {
+        scene.fog = new THREE.Fog('#0a0c11', 9, 19);
+        const wave = makeWave({});
         const holder = new THREE.Group();
-        holder.add(rotor);
-        holder.position.set(2.1, 1.75, 0);
+        holder.add(wave);
         scene.add(holder);
-        const lamp = new THREE.PointLight('#dbe8ff', 90, 22);
-        const warm = new THREE.PointLight('#ff9d47', 46, 16);
-        warm.position.set(7, -3, 2.5);
+        const lamp = new THREE.PointLight('#dbe8ff', 110, 24);
+        const warm = new THREE.PointLight('#ff9d47', 40, 16);
+        warm.position.set(6, -4, 3);
         scene.add(lamp, warm);
-        rotor.rotation.z = 1.32;
-        return step => {
-            rotor.rotation.z -= step * (0.07 + gust * 0.16);
-            holder.rotation.set(-0.5 + soft.y * 0.22, -0.55 + soft.x * 0.4, 0);
-            holder.position.x = innerWidth < 700 ? 0.8 : 2.1;
-            lamp.position.set(2 + soft.x * 14, 1.5 - soft.y * 8, 5);
+        return () => {
+            const phone = innerWidth < 700;
+            holder.position.set(phone ? 1 : 2.4, phone ? 1.7 : 1.15, 0);
+            holder.rotation.set(0.12 + soft.y * 0.2, -0.42 + soft.x * 0.3, 0.3);
+            wave.move(clock, clamp(soft.x + 0.42, 0, 1), 0.35 + Math.min(gust, 1.6) * 0.5);
+            lamp.position.set(2 + soft.x * 15, 2.5 - soft.y * 9, 5.5);
         };
     });
 
-    /* Project card: the whole turbine at dusk */
+    /* Wind project page: a whole turbine at dusk */
     view($('[data-turbine]'), 21, scene => {
         const rotor = makeRotor(metal('#e8edf6', 0.4));
         rotor.position.set(0, 0, 0.9);
@@ -537,19 +639,19 @@ const start3D = () => {
             rotor.rotation.z -= step * (0.5 + gust * 0.9);
             all.rotation.set(0.05, -0.5 + soft.x * 0.7, 0);
         };
-    }, () => $('[data-turbine]').classList.contains('on'));
+    });
 
-    /* Education: slow brushed blades behind the panel */
-    view($('[data-metal]'), 6, scene => {
-        scene.fog = new THREE.Fog('#0a0c11', 4, 11);
-        const rotor = makeRotor(metal('#7c899f', 0.42));
-        rotor.position.set(0.9, -2.9, -1.4);
-        rotor.rotation.x = -0.4;
-        scene.add(rotor);
-        const lamp = new THREE.PointLight('#c8d8f5', 60, 18);
+    /* Education: the same plates, dimmed behind the text */
+    view($('[data-metal]'), 7.5, scene => {
+        scene.fog = new THREE.Fog('#0a0c11', 6, 12);
+        const wave = makeWave({ count: 64, length: 13, height: 4.4, twist: 2.4, color: '#58647a' });
+        wave.position.set(1, -0.6, -1.2);
+        wave.rotation.z = -0.22;
+        scene.add(wave);
+        const lamp = new THREE.PointLight('#c8d8f5', 22, 14);
         scene.add(lamp);
-        return step => {
-            rotor.rotation.z += step * 0.05;
+        return () => {
+            wave.move(clock * 0.8 + 9, clamp(soft.x + 0.5, 0, 1), 0.3);
             lamp.position.set(soft.x * 11, 2 - soft.y * 5, 3);
         };
     });
@@ -657,6 +759,17 @@ const panels = $$('.panel');
 const openPanel = panel => panels.forEach(item => item.classList.toggle('open', item === panel));
 panels.forEach(panel => ['pointerenter', 'focus', 'click'].forEach(name => panel.addEventListener(name, () => openPanel(panel))));
 
+/* ---------- Stage viewer (language project page) ---------- */
+$$('.stages').forEach(viewer => {
+    const tabs = $$('button', viewer);
+    const pictures = $$('img', viewer);
+    const show = index => {
+        tabs.forEach((tab, i) => tab.setAttribute('aria-expanded', i === index));
+        pictures.forEach((picture, i) => picture.classList.toggle('on', i === index));
+    };
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+});
+
 /* ---------- Project pictures ---------- */
 $$('.shots').forEach(box => {
     const shots = $$('.shot', box);
@@ -673,12 +786,13 @@ const pin = $('.pin');
 const track = $('.track');
 const statement = $('.statement');
 const band = $('.band');
-const bandText = $('p', band);
-if (!calm) statement.innerHTML = statement.textContent.trim().split(/\s+/).map(word => `<span>${word}</span>`).join(' ');
-const words = $$('span', statement);
-const sideways = () => wide.matches && !calm;
+const bandText = band && $('p', band);
+if (statement && !calm) statement.innerHTML = statement.textContent.trim().split(/\s+/).map(word => `<span>${word}</span>`).join(' ');
+const words = statement ? $$('span', statement) : [];
+const sideways = () => projects && wide.matches && !calm;
 let travel = 0;
 const layout = () => {
+    if (!projects) return;
     track.style.transform = '';
     pin.classList.toggle('slide', sideways());
     if (sideways()) {
@@ -688,23 +802,31 @@ const layout = () => {
         projects.style.height = '';
     }
 };
-const navTargets = $$('a[href^="#"]', menu).map(link => ({ link, el: $(link.getAttribute('href')) }));
+const navTargets = $$('a[href^="#"]', menu).filter(link => $(link.getAttribute('href'))).map(link => ({ link, el: $(link.getAttribute('href')) }));
 const update = () => {
-    const box = projects.getBoundingClientRect();
-    if (sideways()) track.style.transform = `translateX(${-clamp(-box.top, 0, travel)}px)`;
-    const startLight = sideways() ? box.top + Math.min(travel * 0.16, 240) : box.top;
-    root.classList.toggle('light', startLight < innerHeight * 0.35 && box.bottom > innerHeight * 0.55);
-
-    const text = statement.getBoundingClientRect();
-    const read = (innerHeight * 0.82 - text.top) / (text.height + innerHeight * 0.22);
-    words.forEach((word, i) => word.classList.toggle('unread', i / words.length > read));
+    const bright = projects || $('[data-light]');
+    if (bright) {
+        const box = bright.getBoundingClientRect();
+        if (sideways()) track.style.transform = `translateX(${-clamp(-box.top, 0, travel)}px)`;
+        const startLight = sideways() ? box.top + Math.min(travel * 0.16, 240) : box.top;
+        root.classList.toggle('light', startLight < innerHeight * 0.35 && box.bottom > innerHeight * 0.55);
+    }
+    if (statement) {
+        const text = statement.getBoundingClientRect();
+        const read = (innerHeight * 0.82 - text.top) / (text.height + innerHeight * 0.22);
+        words.forEach((word, i) => word.classList.toggle('unread', i / words.length > read));
+    }
 
     if (!calm) {
-        const near = clamp((innerHeight - reel.getBoundingClientRect().top) / (innerHeight * 0.95), 0, 1);
-        reelFrame.style.setProperty('--grow', 0.8 + 0.2 * smooth(near));
-        const pass = innerHeight - band.getBoundingClientRect().top;
-        bandText.style.setProperty('--slide', `${-pass * 0.55}px`);
-        bandText.style.setProperty('--turn', `${pass * 0.22}deg`);
+        if (reel) {
+            const near = clamp((innerHeight - reel.getBoundingClientRect().top) / (innerHeight * 0.95), 0, 1);
+            reelFrame.style.setProperty('--grow', 0.8 + 0.2 * smooth(near));
+        }
+        if (band) {
+            const pass = innerHeight - band.getBoundingClientRect().top;
+            bandText.style.setProperty('--slide', `${-pass * 0.55}px`);
+            bandText.style.setProperty('--turn', `${pass * 0.22}deg`);
+        }
     }
     navTargets.forEach(({ link, el }) => {
         const spot = el.getBoundingClientRect();
@@ -712,37 +834,36 @@ const update = () => {
     });
     ask.classList.toggle('away', scrollY < 120 || $('footer').getBoundingClientRect().top < innerHeight - 60);
 };
-/* Links to a project inside the sideways track need their own scroll position */
+/* The project cards sit inside a sideways track, so reaching one needs its own scroll position */
+const cardTop = card => projects.offsetTop + clamp(card.offsetLeft - (innerWidth - card.offsetWidth) / 2, 0, travel);
 document.addEventListener('click', event => {
     const link = event.target.closest('a[href="#wind"], a[href="#language"]');
     if (!link || !sideways()) return;
     event.preventDefault();
-    const card = $(link.getAttribute('href'));
-    const left = card.offsetLeft - (innerWidth - card.offsetWidth) / 2;
-    scrollTo({ top: projects.offsetTop + clamp(left, 0, travel) });
+    scrollTo({ top: cardTop($(link.getAttribute('href'))) });
     history.replaceState(null, '', link.getAttribute('href'));
 });
-track.addEventListener('focusin', event => {
+track?.addEventListener('focusin', event => {
     if (!sideways()) return;
     pin.scrollLeft = 0;
     const item = event.target.closest('.case, .outro');
-    if (item && event.target.matches(':focus-visible')) scrollTo({ top: projects.offsetTop + clamp(item.offsetLeft - (innerWidth - item.offsetWidth) / 2, 0, travel) });
+    if (item && event.target.matches(':focus-visible')) scrollTo({ top: cardTop(item) });
 });
 
 /* ---------- Certificates carousel ---------- */
 const slides = $('.slides');
-const slideItems = $$('li', slides);
+const slideItems = slides ? $$('li', slides) : [];
 const currentSlide = () => {
     const middle = slides.scrollLeft + slides.clientWidth / 2;
     const gaps = slideItems.map(item => Math.abs(item.offsetLeft - slides.offsetLeft + item.offsetWidth / 2 - middle));
     return gaps.indexOf(Math.min(...gaps));
 };
-const markSlide = () => { const now = currentSlide(); slideItems.forEach((item, i) => item.classList.toggle('on', i === now)); };
+const markSlide = () => { if (!slides) return; const now = currentSlide(); slideItems.forEach((item, i) => item.classList.toggle('on', i === now)); };
 const goTo = index => {
     const item = slideItems[(index + slideItems.length) % slideItems.length];
     slides.scrollTo({ left: item.offsetLeft - slides.offsetLeft - (slides.clientWidth - item.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
 };
-slides.addEventListener('scroll', markSlide, { passive: true });
+slides?.addEventListener('scroll', markSlide, { passive: true });
 $$('.arrows button').forEach((button, i) => button.addEventListener('click', () => goTo(currentSlide() + (i ? 1 : -1))));
 
 /* ---------- Ask bar: prepared answers, matched by keyword ---------- */
@@ -752,10 +873,10 @@ const log = $('.log');
 const question = $('#question');
 const answers = [
     { ask: 'What are you building at Intel?', keys: 'intel internship intern job work working role agent ci cd', say: "I'm an AI Research Engineering Intern in Chandler. I'm building an internal AI agent and web platform that lets operations engineers diagnose pipeline issues on their own, along with CI/CD automation and automated tests.", to: '#experience', label: 'See my experience' },
-    { ask: 'Tell me about the wind project', keys: 'wind turbine turbines energy forecast forecasting model research renewable data project projects', say: 'It is a Python pipeline that cleans historical turbine data, simulates turbines being added and retired, and projects how the U.S. fleet will change over the next 25 years. I led it as an undergraduate research assistant at ASU.', to: '#wind', label: 'See the wind project' },
-    { ask: 'What is the language app?', keys: 'language languages app learning learn chat conversation peer p2p speak spanish', say: "It connects people who speak different languages for live conversation and practice. I'm developing the frontend and backend, combining peer-to-peer and client-server networking.", to: '#language', label: 'See the language app' },
+    { ask: 'Tell me about the wind project', keys: 'wind turbine turbines energy forecast forecasting model research renewable data project projects', say: 'It is a Python pipeline that cleans 87,822 turbine records, simulates turbines being added and retired, and projects how the U.S. fleet will change over the next 25 years. I led it as an undergraduate research assistant at ASU.', to: 'wind-forecasting.html', label: 'See the wind project' },
+    { ask: 'What is the language app?', keys: 'language languages app learning learn chat conversation peer p2p speak mandarin chinese english koda video react typescript webrtc', say: "It teaches 21 kitchen verbs through video, then has you use them, from quizzes to a live voice call with another learner. It works for English and Mandarin, and I built it with a teammate using React and TypeScript.", to: 'language-learning.html', label: 'See the language app' },
     { ask: 'What are your strongest skills?', keys: 'skill skills tech technology stack python java sql javascript programming code coding tools pytorch framework', say: 'My work centers on Python, data, and AI: Pandas, NumPy, PyTorch, SQL, and REST APIs. I also use Java, JavaScript, C++, and C#.', to: '#skills', label: 'See all skills' },
-    { ask: 'When do you graduate?', keys: 'graduate graduation graduating school university asu degree education gpa major minor honors study college course courses coursework', say: "December 2027. I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business. My GPA is 3.71.", to: '#education', label: 'See my education' },
+    { ask: 'When do you graduate?', keys: 'graduate graduation graduating school university asu degree education gpa major minor honors study college course courses coursework', say: "December 2027. I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business. My GPA is 3.79.", to: '#education', label: 'See my education' },
     { ask: 'Are you open to new roles?', keys: 'hire hiring available availability open opportunity opportunities role roles looking position full time contact email phone reach call linkedin interview', say: "Yes. I'm looking for software engineering or AI/ML roles with hands-on work. The best way to start is an email to rithvik.uppala@outlook.com.", to: '#contact', label: 'Contact me' },
     { keys: 'certificate certificates certification certifications credential ibm', say: 'I have five: AI Professional Skills, Python and Data, Querying Data, and Intercultural Skills from Global Career Accelerator, and Web Development from IBM.', to: '#certificates', label: 'See certificates' },
     { keys: 'where live location based city from arizona chandler', say: "I'm based in Chandler, Arizona.", to: '#contact', label: 'Contact me' },
@@ -781,7 +902,8 @@ const reply = text => {
     const best = exact || (ranked[0].score ? ranked[0].item : null);
     const p = bubble(best ? `${best.say} ` : "I don't have a prepared answer for that. Email me at rithvik.uppala@outlook.com and I'll get back to you. ");
     const link = document.createElement('a');
-    link.href = best ? best.to : '#contact';
+    const to = best ? best.to : '#contact';
+    link.href = to.startsWith('#') ? home + to : to;
     link.textContent = best ? best.label : 'Contact me';
     link.addEventListener('click', closeChat);
     p.append(link);
@@ -846,7 +968,7 @@ if (hovers && !calm) {
 
 /* ---------- Copy the email address ---------- */
 const copy = $('.copy');
-if (navigator.clipboard) {
+if (copy && navigator.clipboard) {
     copy.hidden = false;
     copy.addEventListener('click', async () => {
         await navigator.clipboard.writeText('rithvik.uppala@outlook.com');
@@ -868,3 +990,4 @@ addEventListener('resize', refresh);
 document.fonts?.ready.then(refresh);
 refresh();
 requestAnimationFrame(frame);
+if (projects && ['#wind', '#language'].includes(location.hash) && sideways()) scrollTo({ top: cardTop($(location.hash)), behavior: 'instant' });
