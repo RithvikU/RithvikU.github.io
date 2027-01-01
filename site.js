@@ -39,9 +39,8 @@ document.addEventListener('keydown', event => {
 const parts = [];
 let paused = calm;
 let clock = 0;
-let gust = 0;                                   // rises with cursor and scroll speed
-const pointer = { x: innerWidth * 0.6, y: innerHeight * 0.4 };
-const soft = { x: 0.1, y: -0.1 };               // smoothed cursor position, from -0.5 to 0.5
+let gust = 0;                                   // rises with scroll speed
+const soft = { x: 0, y: 0.28 };                 // a slow circular drift that turns the 3D objects
 const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
     parts.filter(part => part.el === entry.target).forEach(part => { part.visible = entry.isIntersecting; });
 }), { rootMargin: '60px' });
@@ -53,20 +52,13 @@ const frame = now => {
     const step = paused ? 0 : real;
     clock += step;
     gust *= Math.exp(-real * 1.4);
-    if (!paused) {
-        soft.x += (pointer.x / innerWidth - 0.5 - soft.x) * Math.min(1, real * 3);
-        soft.y += (pointer.y / innerHeight - 0.5 - soft.y) * Math.min(1, real * 3);
-    }
+    soft.x = Math.sin(clock * 0.34) * 0.34;
+    soft.y = Math.cos(clock * 0.27) * 0.28;
     parts.forEach(part => { if (part.visible) part.draw(step, real); });
     requestAnimationFrame(frame);
 };
-addEventListener('pointermove', event => {
-    if (!paused) gust = Math.min(gust + Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) * 0.003, 3);
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
-}, { passive: true });
 const motion = $('.motion');
-const labelMotion = () => { motion.textContent = paused ? 'Play motion' : 'Pause motion'; };
+const labelMotion = () => { root.classList.toggle('still', paused); motion.textContent = paused ? 'Play motion' : 'Pause motion'; };
 motion.addEventListener('click', () => { paused = !paused; labelMotion(); });
 labelMotion();
 
@@ -580,7 +572,7 @@ const start3D = () => {
     };
 
     /* The site's sculpture: a row of thin metal plates that twists like a wave.
-       Copper pulses run through it like signals, and it ripples near the cursor. */
+       Copper pulses run through it like signals, and a ripple drifts along it. */
     const makeWave = ({ count = 92, length = 17, height = 3.5, twist = 3.6, color = '#77859e', bend = 1.25 }) => {
         const plate = new THREE.BoxGeometry(0.055, height, 0.9, 1, 14, 6);
         const spots = plate.attributes.position;
@@ -629,7 +621,7 @@ const start3D = () => {
             const phone = innerWidth < 700;
             holder.position.set(phone ? 1 : 2.4, phone ? 1.7 : 1.15, 0);
             holder.rotation.set(0.12 + soft.y * 0.2, -0.42 + soft.x * 0.3, 0.3);
-            wave.move(clock, clamp(soft.x + 0.42, 0, 1), 0.35 + Math.min(gust, 1.6) * 0.5);
+            wave.move(clock * 1.7, 0.5 + Math.sin(clock * 0.3) * 0.45, 0.6);
             lamp.position.set(2 + soft.x * 15, 2.5 - soft.y * 9, 5.5);
         };
     });
@@ -653,21 +645,6 @@ const start3D = () => {
         return step => {
             rotor.rotation.z -= step * (0.5 + gust * 0.9);
             all.rotation.set(0.05, -0.5 + soft.x * 0.7, 0);
-        };
-    });
-
-    /* Education: the same plates, dimmed behind the text */
-    view($('[data-metal]'), 7.5, scene => {
-        scene.fog = new THREE.Fog('#0a0c11', 6, 12);
-        const wave = makeWave({ count: 64, length: 13, height: 4.4, twist: 2.4, color: '#58647a' });
-        wave.position.set(1, -0.6, -1.2);
-        wave.rotation.z = -0.22;
-        scene.add(wave);
-        const lamp = new THREE.PointLight('#c8d8f5', 22, 14);
-        scene.add(lamp);
-        return () => {
-            wave.move(clock * 0.8 + 9, clamp(soft.x + 0.5, 0, 1), 0.3);
-            lamp.position.set(soft.x * 11, 2 - soft.y * 5, 3);
         };
     });
 
@@ -873,13 +850,13 @@ const question = $('#question');
 const answers = [
     { ask: 'What are you building at Intel?', keys: 'intel internship intern job work working role agent ci cd', say: "I'm an AI Research Engineering Intern in Chandler. I'm building an internal AI agent and web platform that lets operations engineers diagnose pipeline issues on their own, along with CI/CD automation and automated tests.", to: '#experience', label: 'See my experience' },
     { ask: 'Tell me about the wind project', keys: 'wind turbine turbines energy forecast forecasting model research renewable data project projects', say: 'It is a Python pipeline that cleans 87,822 turbine records, simulates turbines being added and retired, and projects how the U.S. fleet will change over the next 25 years. I led it as an undergraduate research assistant at ASU.', to: 'wind-forecasting.html', label: 'See the wind project' },
-    { ask: 'What is the language app?', keys: 'language languages app learning learn chat conversation peer p2p speak mandarin chinese english koda video react typescript webrtc', say: "It teaches 21 kitchen verbs through video, then has you use them, from quizzes to a live voice call with another learner. It works for English and Mandarin, and I built it with a teammate using React and TypeScript.", to: 'language-learning.html', label: 'See the language app' },
+    { ask: 'What is the language app?', keys: 'language languages app learning learn chat conversation peer p2p speak mandarin chinese english koda video react typescript webrtc', say: "It is still in development. It teaches 21 kitchen verbs through video, then has you use them, from quizzes to a live voice call with another learner. It works for English and Mandarin, and I built it with a teammate using React and TypeScript.", to: 'language-learning.html', label: 'See the language app' },
     { ask: 'What are your strongest skills?', keys: 'skill skills tech technology stack python java sql javascript programming code coding tools pytorch framework', say: 'My work centers on Python, data, and AI: Pandas, NumPy, PyTorch, SQL, and REST APIs. I also use Java, JavaScript, C++, and C#.', to: '#skills', label: 'See all skills' },
     { ask: 'When do you graduate?', keys: 'graduate graduation graduating school university asu degree education gpa major minor honors study college course courses coursework', say: "December 2027. I'm an honors Computer Science student at Arizona State University, specializing in Artificial Intelligence with a minor in Business. My GPA is 3.79.", to: '#education', label: 'See my education' },
     { ask: 'Are you open to new roles?', keys: 'hire hiring available availability open opportunity opportunities role roles looking position full time contact email phone reach call linkedin interview', say: "Yes. I'm looking for software engineering or AI/ML roles with hands-on work. The best way to start is an email to rithvik.uppala@outlook.com.", to: '#contact', label: 'Contact me' },
     { keys: 'certificate certificates certification certifications credential ibm', say: 'I have five: AI Professional Skills, Python and Data, Querying Data, and Intercultural Skills from Global Career Accelerator, and Web Development from IBM.', to: '#certificates', label: 'See certificates' },
     { keys: 'where live location based city from arizona chandler', say: "I'm based in Chandler, Arizona.", to: '#contact', label: 'Contact me' },
-    { keys: 'resume cv pdf download', say: 'You can download my resume as a PDF from the top of the page.', to: '#home', label: 'Go to the top' },
+    { keys: 'resume cv pdf download', say: 'You can download my resume as a PDF from the links at the top of the home page.', to: '#home', label: 'Go to the top' },
     { keys: 'kumon tutor tutoring teach teaching', say: 'I tutored and graded at Kumon in Gilbert, Arizona from November 2023 to April 2024.', to: '#experience', label: 'See my experience' },
 ];
 const suggest = $('.suggest');
@@ -926,7 +903,7 @@ if (chatbox.showModal) {
     ask.hidden = false;
     ask.addEventListener('click', () => { chatbox.showModal(); question.focus(); });
 }
-/* A cloud of dots that drifts and leans toward the cursor */
+/* A cloud of dots that drifts and turns */
 const cloud = $('[data-cloud]');
 const dots = Array.from({ length: 620 }, (_, i) => {
     const y = 1 - (i + 0.5) / 310;
@@ -946,23 +923,56 @@ animate(cloud, () => {
     }
 });
 
-/* ---------- Cursor companion ---------- */
-const cursor = $('.cursor');
-if (hovers && !calm) {
-    const spot = { x: pointer.x, y: pointer.y };
-    addEventListener('pointermove', event => {
-        cursor.style.opacity = 1;
-        const drag = event.target.closest?.('[data-globe], input[type="range"]');
-        const see = event.target.closest?.('.slides li.on a');
-        cursor.textContent = drag ? 'Drag' : see ? 'Open' : '';
-        cursor.classList.toggle('big', Boolean(drag || see));
-    }, { passive: true });
-    root.addEventListener('pointerleave', () => { cursor.style.opacity = 0; });
-    animate(document.body, (step, real) => {
-        spot.x += (pointer.x - spot.x) * Math.min(1, real * 14);
-        spot.y += (pointer.y - spot.y) * Math.min(1, real * 14);
-        cursor.style.transform = `translate(${spot.x.toFixed(1)}px, ${spot.y.toFixed(1)}px)`;
+/* ---------- Home: the ring of plates around the photo, the changing interest, the clock, and the logo belt ---------- */
+const ring = $('[data-ring]');
+if (ring) {
+    const plates = 112;
+    const cool = rgb('#8e9dba');
+    const hot = rgb('#ffb566');
+    animate(ring, () => {
+        const { ctx, w, h } = fit(ring);
+        const inner = w * 0.335;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = w * 0.0085;
+        for (let i = 0; i < plates; i++) {
+            const a = (i / plates) * Math.PI * 2;
+            const swell = 0.5 + 0.5 * Math.sin(a * 3 - clock * 0.9) * Math.sin(a * 2 + clock * 0.55);
+            const reach = w * (0.025 + 0.115 * swell);
+            const lag = (((clock * 0.11 - i / plates) % 1) + 1) % 1;      // a copper pulse runs around the ring
+            const glow = Math.exp(-lag * 7);
+            ctx.strokeStyle = css(mix(cool, hot, glow), (0.3 + 0.45 * swell + glow * 0.5).toFixed(2));
+            ctx.beginPath();
+            ctx.moveTo(w / 2 + Math.cos(a) * inner, h / 2 + Math.sin(a) * inner);
+            ctx.lineTo(w / 2 + Math.cos(a) * (inner + reach), h / 2 + Math.sin(a) * (inner + reach));
+            ctx.stroke();
+        }
     });
+    const cycle = $('.cycle');
+    if (!calm) {
+        const interests = ['Software engineering', 'Data analytics', 'Artificial intelligence'];
+        cycle.innerHTML = `<span class="hidden">${cycle.textContent}</span><b aria-hidden="true">${interests[0]}</b>`;
+        const word = $('b', cycle);
+        let at = 0;
+        setInterval(() => {
+            if (paused || document.hidden) return;
+            word.classList.add('gone');
+            setTimeout(() => { at = (at + 1) % interests.length; word.textContent = interests[at]; word.classList.remove('gone'); }, 480);
+        }, 3000);
+    }
+    const time = $('.clock');
+    const tell = () => { time.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit' }); };
+    tell();
+    setInterval(tell, 5000);
+    const belt = $('.belt');
+    if (!calm) {
+        const set = $('ul', belt);
+        const logos = [...set.children];
+        for (let i = 0; i < 3; i++) logos.forEach(logo => { const twin = logo.cloneNode(true); twin.setAttribute('aria-hidden', true); set.append(twin); });
+        const second = set.cloneNode(true);
+        second.setAttribute('aria-hidden', true);
+        belt.append(second);
+        belt.classList.add('moves');
+    }
 }
 
 /* ---------- Copy the email address ---------- */

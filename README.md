@@ -11,7 +11,7 @@ I'm an honors Computer Science student at Arizona State University, specializing
 ## Featured projects
 
 - **[U.S. Wind Energy Capacity Forecasting Model](https://github.com/RithvikU/Wind-Turbine-Forecasting-Model):** a Python pipeline that projects how the U.S. wind turbine fleet will change over the next 25 years.
-- **[Language Learning System through a New Paradigm](https://github.com/RithvikU/Language-Learning-System-through-a-New-Paradigm):** a video-first app that teaches English and Mandarin verbs in seven stages, ending in a live voice call and a cooking game. [Try it](https://cse472-language-learning.vercel.app/).
+- **[Language Learning System through a New Paradigm](https://github.com/RithvikU/Language-Learning-System-through-a-New-Paradigm):** a video-first app, still in development, that teaches English and Mandarin verbs in seven stages, ending in a live voice call and a cooking game. [Try it](https://cse472-language-learning.vercel.app/).
 
 ## Built with
 
