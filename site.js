@@ -971,6 +971,7 @@ if (ring) {
         const second = set.cloneNode(true);
         second.setAttribute('aria-hidden', true);
         belt.append(second);
+        $$('[aria-hidden] a', belt).forEach(link => { link.tabIndex = -1; });      // the copies stay clickable, but Tab visits each logo once
         belt.classList.add('moves');
     }
 }

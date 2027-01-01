@@ -83,13 +83,14 @@ h1 { max-width: 12.5em; margin-bottom: 36px; font-size: clamp(2.5rem, 5.1vw, 4.7
 /* Logos ride a belt that loops */
 .belt { display: flex; overflow: hidden; border-block: 1px solid var(--line); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .belt ul { flex: none; display: flex; min-width: 100%; }
-.belt li { flex: 1 0 auto; display: grid; place-items: center; width: clamp(200px, 24vw, 330px); height: 124px; }
+.belt li { flex: 1 0 auto; width: clamp(200px, 24vw, 330px); height: 124px; }
+.belt a { display: grid; place-items: center; height: 100%; outline-offset: -6px; }
 .belt.moves ul { animation: belt 48s linear infinite; }
-.belt.moves:hover ul, .still .belt ul { animation-play-state: paused; }
+.belt.moves:hover ul, .belt.moves:has(a:focus-visible) ul, .still .belt ul { animation-play-state: paused; }
 @keyframes belt { to { transform: translateX(-100%); } }
 /* Logos are shown in one light tone so they sit in the design instead of on white boxes */
 .logo-mark { width: auto; height: auto; max-width: min(180px, 62%); max-height: 44px; filter: grayscale(1) invert(1) brightness(1.7); opacity: 0.72; transition: opacity 0.3s; }
-.belt li:hover .logo-mark { opacity: 1; }
+.belt a:hover .logo-mark, .belt a:focus-visible .logo-mark { opacity: 1; }
 
 /* ---------- About ---------- */
 .about { display: grid; place-items: center; min-height: 92vh; padding: 100px var(--edge); }
