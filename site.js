@@ -964,6 +964,10 @@ if (ring) {
     tell();
     setInterval(tell, 5000);
     const belt = $('.belt');
+    belt.addEventListener('click', event => {                                      // open the matching job before jumping to it
+        const link = event.target.closest('a');
+        if (link) $(link.getAttribute('href')).open = true;
+    });
     if (!calm) {
         const set = $('ul', belt);
         const logos = [...set.children];

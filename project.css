@@ -86,7 +86,7 @@ h1 { max-width: 12.5em; margin-bottom: 36px; font-size: clamp(2.5rem, 5.1vw, 4.7
 .belt li { flex: 1 0 auto; width: clamp(200px, 24vw, 330px); height: 124px; }
 .belt a { display: grid; place-items: center; height: 100%; outline-offset: -6px; }
 .belt.moves ul { animation: belt 48s linear infinite; }
-.belt.moves:hover ul, .belt.moves:has(a:focus-visible) ul, .still .belt ul { animation-play-state: paused; }
+.belt.moves:has(a:focus-visible) ul, .still .belt ul { animation-play-state: paused; }
 @keyframes belt { to { transform: translateX(-100%); } }
 /* Logos are shown in one light tone so they sit in the design instead of on white boxes */
 .logo-mark { width: auto; height: auto; max-width: min(180px, 62%); max-height: 44px; filter: grayscale(1) invert(1) brightness(1.7); opacity: 0.72; transition: opacity 0.3s; }
